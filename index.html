@@ -648,26 +648,26 @@ const SEG_STAIRS = ["C1","C2","C2","C2","C3","C3"];
 const SEG_ROOM = ["SP","M","M","LL","GP","E"];
 
 const TRAP_BLADE = ["blade","Uma lâmina desce do teto."];
-const TRAP_PIT = ["pit","Você cai em um fosso. Gaste 1 tocha para sair."];
+const TRAP_PIT = ["pit","Você despenca em um fosso. Gaste 1 tocha para sair."];
 const TRAP_DART = ["dmg","Um dardo te acerta.",1];
 const TRAP_NADA = ["nada","Um click, mas nada acontece."];
 
 const C_PAL = [
   ["Grande biblioteca cheia de pó.","s"],["Cozinha destruída e 1d6 moedas.","c"],["Grande mesa com algumas cadeiras.","s"],
-  ["Estante de livro e 1d6 Pergaminhos.","p"],["Escrivaninha com 1 Baú.","x"],["Sujeira por todos cantos.","s"],
-  ["Cama com um Baú ao lado.","x"],["Jardim coberto por plantas.","s"],["Depósito de Lixo.","s"],
-  ["Grande mesa com papéis e mapas.","s"],["Arsenal. 2d6 Itens Mágicos.","m"]];
+  ["Estantes abarrotadas, com 1d6 Pergaminhos entre os livros.","p"],["Escrivaninha com 1 Baú.","x"],["Sujeira por todos cantos.","s"],
+  ["Cama de dossel com um Baú aos pés.","x"],["Jardim coberto por plantas.","s"],["Depósito de Lixo.","s"],
+  ["Mesa comprida coberta de cartas e plantas.","s"],["Arsenal. 2d6 Itens Mágicos.","m"]];
 const C_CRI = [
   ["Lápide esculpida com seu nome.",""],["Vários vasos com plantas mortas.",""],["Textos esculpidos pelo chão.","s"],
-  ["Ossos humanos por todas as partes.","s"],["Pilha de ossos e 1d6 moedas.","c"],["Caixão com Baú dentro.","x"],
-  ["Vários caixões de madeira.","s"],["Paredes de crânios.","s"],["Dezenas de velas por todos cantos.","s"],
-  ["Estátua quebrada de uma pessoa.","s"],["Sala de Tesouro com 2d6 Tesouros.","t2"]];
+  ["Ossadas humanas espalhadas pelo chão.","s"],["Monte de ossos com 1d6 moedas no meio.","c"],["Caixão com Baú dentro.","x"],
+  ["Vários caixões de madeira.","s"],["Paredes de crânios.","s"],["Velas derretidas em cada canto.","s"],
+  ["Estátua quebrada de uma pessoa.","s"],["Câmara forte com 2d6 Tesouros.","t2"]];
 const C_TUM = C_CRI.map((c,i)=> i===0 ? ["Sarcófago vazio com seu nome.",""] : i===5 ? ["Sarcófago com Baú dentro.","x"] : c);
 const C_SAN = [
   ["Um círculo mágico no chão. Funciona como um Portal (regra do Mundo Aberto).",""],["10 cadeiras enfileiradas.",""],
-  ["Sala de Tortura com 1d6 Tesouros.","t1"],["Estátua de criatura ou divindade.","s"],["Cadáver com 1 Tesouro.","t"],
-  ["Grande Baú em um altar.","x"],["Pequeno altar com 1d6 moedas.","cs"],["2d6 quadros de deuses (2 moedas cada).","qs"],
-  ["Dezenas de velas por todos cantos.","s"],["Fonte com água corrente.","s"],["Depósito com 1d6 Tesouros.","t1"]];
+  ["Câmara de suplícios com 1d6 Tesouros.","t1"],["Estátua de criatura ou divindade.","s"],["Cadáver com 1 Tesouro.","t"],
+  ["Grande Baú em um altar.","x"],["Pequeno altar com 1d6 moedas.","cs"],["2d6 pinturas de divindades (2 moedas cada).","qs"],
+  ["Velas derretidas em cada canto.","s"],["Fonte com água corrente.","s"],["Depósito com 1d6 Tesouros.","t1"]];
 
 const M_PAL = [
   ["1","Minotauro","Minotauros",14,7,""],["2","Orc","Orcs",6,3,"Espólios"],["1","Orc","Orcs",6,3,"Espólios"],
@@ -700,102 +700,102 @@ const M_TEM = [
   ["1","Gárgula","Gárgulas",12,3,"Corpo de Pedra"]];
 
 const LUCK = "Poção da Sorte (ignora a próxima Armadilha ativada)";
-const FURY = "Poção da Fúria (dano +2 até o final do combate)";
+const FURY = "Poção da Fúria (+2 de dano até o fim do combate)";
 const KEY_M = "Chave Mestra (abre qualquer porta)";
-const LAMP = "Lamparina (não precisa usar mãos pra iluminar)";
+const LAMP = "Lamparina (ilumina sem ocupar as mãos)";
 const LIFE = "Poção de Vida (recupera todos os PV)";
 const JEWEL = "Jóia valiosa (vale 2d6×10 moedas na cidade)";
 
 const DUNGEONS = {
   1:{n:"Palácio",a:"O",
-    intro:"Os portões altos de uma antiga residência nobre rangem ao primeiro empurrão. Dentro, um vestíbulo imenso se abre à sua frente, com uma escadaria larga ao centro e duas portas de cada lado.",
+    intro:"As folhas do portão caíram há muito tempo, então você entra sem pedir licença. O salão é do tamanho de uma praça: o piso de xadrez está rachado, um lustre caído virou ninho de ratos e uma escadaria larga desce pelo centro. Duas portas se abrem em cada parede lateral, como convidados que nunca chegaram.",
     start:"hall", corr:["M1","M1","L1","L2","G2","E"],
     trap:[TRAP_BLADE,["dmg","Jorro de Ácido.",5],TRAP_PIT,TRAP_DART,TRAP_NADA,TRAP_NADA],
     cont:C_PAL, mon:M_PAL,
     tes:["Ornamento (vale 5 moedas na cidade)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
     mar:["Chapéu do Bobo (2 PV; não pode Mover em Silêncio)","Sandálias do Imperador (2 PV; +1 de dano contra baratas)","Amuleto dos Mortos (ignora efeito de Mortos-Vivos)",LUCK,FURY,LAMP],
-    mag:["[Armadura] da Realeza (é muito elegante)","[Armadura] do Leprechaun (ganha o dobro de moedas em baús)","[Armadura] do Centurião (+1 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] da Guerra (causa +2 de dano contra Anjos)","[Arma] do Matador de Dragões (dobro de dano contra Dragões)"],
-    boss:[[1,"Barão Zumbi",30,4,"Morto-Vivo","Andando de um lado para o outro está o Barão Zumbi."],
-          [1,"Rei Louco",22,2,"Explosivo","Sentado no seu antigo e empoeirado trono está o Rei Louco."],
-          [1,"Dama Fantasma",13,3,"Intangível","Este era um quarto luxuoso antes de ficar coberto por pó. Ali está a Dama Fantasma."],
-          [2,"Gárgula Profana",12,3,"Corpo de Pedra","Em volta de um trono estão 2 Gárgulas Profanas."],
-          [1,"Necromante",16,7,"Necromancia","Costurando um cadáver sobre uma mesa está o Necromante."],
-          [1,"Rei Orc",24,5,"Horda","Sentado em um trono e com um pé em um crânio de dragão está o Rei Orc."]],
+    mag:["[Armadura] da Realeza (é muito elegante)","[Armadura] do Leprechaun (dobra as moedas achadas em baús)","[Armadura] do Centurião (+1 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] da Guerra (causa +2 de dano contra Anjos)","[Arma] do Matador de Dragões (dobro de dano contra Dragões)"],
+    boss:[[1,"Barão Zumbi",30,4,"Morto-Vivo","Um arrastar de botas ecoa pelo salão. Quando a poeira baixa, você vê o Barão Zumbi, ainda tentando recepcionar convidados que morreram com ele."],
+          [1,"Rei Louco",22,2,"Explosivo","Alguém ri sem parar atrás do trono. É o Rei Louco, que acabou de decretar que você é o novo bobo da corte."],
+          [1,"Dama Fantasma",13,3,"Intangível","O ar do quarto gela de repente e um perfume antigo toma a sala. Diante do espelho, a Dama Fantasma penteia cabelos que já não existem."],
+          [2,"Gárgula Profana",12,3,"Corpo de Pedra","Duas sombras aladas se soltam do teto: 2 Gárgulas Profanas que fingiam ser enfeites."],
+          [1,"Necromante",16,7,"Necromancia","Um cheiro de ervas e carne velha vem de uma mesa de pedra. O Necromante nem levanta os olhos, ocupado em ensinar um cadáver a andar."],
+          [1,"Rei Orc",24,5,"Horda","Um rugido faz a poeira cair do teto. O Rei Orc, de elmo de ferro e rodeado de ossos de dragão, mostra os dentes: a festa dele não tem convidados vivos."]],
     arma:[["Castiçal","1d6-1"],["Espada","1d6"],["Rapieira","1d6+1"],["Chicote","1d6+1"],["Garra","1d6+1"],["Alabarda","1d6+3",1]]},
   2:{n:"Cripta",a:"A",
-    intro:"Um pequeno mausoléu de pedra escura guarda, atrás de cortinas de teia, uma escada que desce para o subsolo. O ar lá embaixo é frio e cheira a terra molhada.",
+    intro:"Atrás de uma lápide deslocada, degraus estreitos descem para o escuro, e seus passos ecoam como se alguém contasse junto com você. Embaixo há só um patamar minúsculo e uma porta de madeira inchada pela umidade.",
     start:"stairs", corr:["S1","S1","M1","L2","G2","E"], room:["SP","SP","M","LL","GP","E"],
     trap:[TRAP_BLADE,["dmg","Jorro de Ácido.",5],["mon","Aparecem morcegos!",["1d6","Morcego","Morcegos",1,1,"Veneno"]],TRAP_NADA,TRAP_NADA,TRAP_NADA],
     cont:C_CRI, mon:M_CRI,
     tes:["Objeto Religioso (vale 3 moedas na cidade)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
     mar:["Colar de Alho (dano +1 contra Vampiro e Carniçal)",LUCK,FURY,"Poção da Salamandra (recupera braço perdido)",KEY_M,"Poção da Luminescência (vale como duas tochas)"],
     mag:["[Armadura] do Defunto (está sempre fedendo)","[Armadura] da Rainha Aranha (ignora o efeito Paralisar)","[Armadura] do Conde (+2 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Vampírica (recupera 1 PV a cada ataque)","Remo do Barqueiro (Dano 1d6+1; ignora Intangível)"],
-    boss:[[1,"Rainha Aranha",20,3,"Paralisar","A sala está coberta de teias de aranha. No centro da teia está a Rainha Aranha."],
-          [1,"Manjar Sepulcral",30,2,"","No centro da sala está uma grande massa de muco que se retorce formando o Manjar Sepulcral."],
-          [1,"Carontes",20,2,"Morte Súbita","A figura sinistra no centro da sala carrega um remo. Ele é o Carontes."],
-          [1,"Mestre Vampiro",20,5,"Regeneração","No centro da sala está um caixão aberto e o Mestre Vampiro descansa."],
-          [1,"Guerreiro Eterno",10,5,"Intangível","Esta sala está coberta por estandartes. No centro está o fantasma do Guerreiro Eterno."],
-          [1,"Besta Vampírica",18,7,"","Preso por várias correntes dentro da sala, a Besta Vampírica se contorce de raiva."]],
+    boss:[[1,"Rainha Aranha",20,3,"Paralisar","Seus pés grudam no chão antes de você notar a teia. Lá do alto, oito olhos brilhantes acompanham cada passo da Rainha Aranha."],
+          [1,"Manjar Sepulcral",30,2,"","Algo úmido pinga do teto e se junta no chão com um som de sopa fervendo. A massa cresce, ganha boca e vira o Manjar Sepulcral."],
+          [1,"Carontes",20,2,"Morte Súbita","Uma névoa fria sobe do chão e um remo bate na pedra, duas vezes. O Carontes veio cobrar a passagem de quem entrou."],
+          [1,"Mestre Vampiro",20,5,"Regeneração","A tampa do caixão se ergue sem pressa. O Mestre Vampiro se espreguiça, sorri e diz que você chegou bem na hora do jantar."],
+          [1,"Guerreiro Eterno",10,5,"Intangível","Bandeiras rasgadas balançam sem vento. O fantasma do Guerreiro Eterno ergue a espada, convencido de que a batalha dele ainda não acabou."],
+          [1,"Besta Vampírica",18,7,"","Correntes tilintam e estalam. Presa a elas, a Besta Vampírica uiva de fome ao sentir o cheiro do seu sangue."]],
     arma:[["Fêmur","1d6-1"],["Picareta","1d6"],["Adaga","1d6"],["Martelo","1d6+1"],["Foice","1d6+1"],["Glaive","1d6+2",1]]},
   3:{n:"Tumba",a:"A",
-    intro:"Colunas grossas e estátuas de olhos vazios cercam este monumento funerário. Pelo tamanho do túmulo, quem dorme aqui não admitia ser esquecido.",
+    intro:"Você atravessa duas fileiras de colunas até a entrada, onde estátuas sem rosto seguram tochas apagadas. Lá dentro, o corredor é longo e estreito, tão quieto que dá para ouvir a própria respiração. Há uma porta no fundo e outra em cada parede lateral.",
     start:"corr3",
     trap:[TRAP_BLADE,["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],["mon","Levanta um esqueleto!",["1","Esqueleto","Esqueletos",3,1,"Morto-Vivo"]],TRAP_NADA,TRAP_NADA],
     cont:C_TUM, mon:M_TUM,
     tes:["Poção de Magia (recupera todos usos de Magia)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
-    mar:["Coroa do Príncipe Degolado (não morre em armadilhas de lâmina)",LUCK,LUCK,FURY,"Safira da Magia (aprende uma Magia Básica aleatória)",LAMP],
-    mag:["[Armadura] de Ossos (-1 PV)","[Armadura] da Força (sempre causará +1 de dano)","[Armadura] da Guarda Especial (+1 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Vampírica (recupera 1 PV a cada ataque)","[Arma] Vorpal (mata na hora quando cai 6 no dado)"],
-    boss:[[1,"Imperador Escorpião",20,3,"Veneno","Nuvem esverdeada cobre a sala. Deitado sobre um altar está o Imperador Escorpião."],
-          [1,"Rei Esqueleto",12,7,"Morto-Vivo","Em um grande trono está o esqueleto gigante do Rei Esqueleto."],
-          [1,"Rainha Gume",11,10,"","Deixado sobre um altar está a Rainha Gume."],
-          [1,"Rei Fantasma",10,4,"Intangível","Voando em volta do seu sarcófago está o Rei Fantasma."],
-          [7,"Rei Necrótico",4,1,"Morto-Vivo","Nesta sala estão os esqueletos ambulantes dos Sete Reis Necróticos."],
-          [1,"Lich",22,6,"Necromancia, Morto-Vivo","De dentro de um sarcófago sai o Lich."]],
+    mar:["Coroa do Regente Decapitado (protege de armadilhas de lâmina)",LUCK,LUCK,FURY,"Safira da Magia (aprende uma Magia Básica aleatória)",LAMP],
+    mag:["[Armadura] de Ossos (-1 PV)","[Armadura] da Força (sempre causará +1 de dano)","[Armadura] da Guarda Especial (+1 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Vampírica (recupera 1 PV a cada ataque)","[Arma] Vorpal (mata o alvo se o dado cair 6)"],
+    boss:[[1,"Imperador Escorpião",20,3,"Veneno","O ar fica doce e enjoativo. No meio do gás esverdeado, o Imperador Escorpião estala as pinças: a refeição chegou."],
+          [1,"Rei Esqueleto",12,7,"Morto-Vivo","Ossos rangem como dobradiças velhas. O Rei Esqueleto se levanta do trono, enorme, e a coroa balança sobre o crânio."],
+          [1,"Rainha Gume",11,10,"","Um brilho viscoso cobre o altar. A Rainha Gume desliza para fora dele, tremendo como gelatina real."],
+          [1,"Rei Fantasma",10,4,"Intangível","Uma voz sussurra o seu nome, vinda de todos os lados. O Rei Fantasma desliza sobre o sarcófago, ainda reinando sobre um reino de pó."],
+          [7,"Rei Necrótico",4,1,"Morto-Vivo","Sete coroas tilintam ao mesmo tempo. Os Sete Reis Necróticos se viram para você, cada um com um crânio de expressão diferente."],
+          [1,"Lich",22,6,"Necromancia, Morto-Vivo","As runas do sarcófago brilham, uma por uma. A pedra se parte e o Lich sai, ajeitando o manto como quem recebe visita."]],
     arma:[["Pá","1d6-1"],["Espada","1d6"],["Machado","1d6+1"],["Martelo","1d6+1"],["Foice","1d6+1"],["Gadanha","1d6+2",1]]},
   4:{n:"Santuário",a:"O",
-    intro:"Uma capela de paredes brancas é vigiada por estátuas aladas de expressão severa. A porta está entreaberta, e uma luz dourada e fraca escapa pela fresta.",
+    intro:"Uma luz morna sai da capela branca, embora não haja vela alguma à vista. Atrás da porta entreaberta, uma escadinha de mármore termina diante de outra porta, clara, marcada com uma asa entalhada.",
     start:"stairs",
     trap:[TRAP_BLADE,["dmg","Lanças saem do chão.",5],TRAP_PIT,TRAP_DART,TRAP_NADA,TRAP_NADA],
     cont:C_SAN, mon:M_SAN,
     tes:["Objeto Religioso (vale 3 moedas na cidade)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
     mar:["Vela dos Protetores (acenda a vela e os bônus do próximo baú serão dobrados!)","Poção Abençoada (destrua um item amaldiçoado)",LUCK,FURY,KEY_M,"Poção da Luminescência (vale como duas tochas)"],
-    mag:["[Armadura] do Sacerdote (coberto por símbolos religiosos)","[Armadura] dos Deuses (ignora Morte Súbita)","[Armadura] dos Anjos (+2 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Vampírica (recupera 1 PV a cada ataque)","[Arma] Vorpal (mata na hora quando cai 6 no dado)"],
-    boss:[[1,"Deus Rato",30,5,"Veneno","Com seus seis metros de altura, o Deus Rato está te esperando ali com sua maça gigante."],
-          [2,"Guardião Etéreo",9,3,"Intangível","Em volta de um grande sarcófago coberto por runas estão os 2 Guardiões Etéreos."],
-          [1,"Aberração",29,4,"Ponto Fraco","Envolto de muco e pedaços de corpos humanos vivos está a terrível Aberração."],
-          [1,"Deusa das Mil Faces",40,7,"Magia","Uma luz vinda do além ilumina o centro da sala. Dos raios de luz surge a Deusa das Mil Faces."],
-          [1,"Deus da Destruição",40,8,"","Uma luz vinda do além ilumina o centro da sala. Dos raios de luz surge o Deus da Destruição."],
-          [1,"Anjo da Vingança",22,8,"Magia","No centro da sala, cercado de velas acesas, está o Anjo da Vingança."]],
+    mag:["[Armadura] do Sacerdote (coberto por símbolos religiosos)","[Armadura] dos Deuses (ignora Morte Súbita)","[Armadura] dos Anjos (+2 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Vampírica (recupera 1 PV a cada ataque)","[Arma] Vorpal (mata o alvo se o dado cair 6)"],
+    boss:[[1,"Deus Rato",30,5,"Veneno","O chão treme com passos pesados e um cheiro azedo toma a capela. O Deus Rato, alto como uma casa, arrasta uma maça do tamanho de um tronco."],
+          [2,"Guardião Etéreo",9,3,"Intangível","Duas silhuetas translúcidas cruzam as lanças diante do sarcófago de runas. Os 2 Guardiões Etéreos não vão deixar ninguém passar."],
+          [1,"Aberração",29,4,"Ponto Fraco","Um gemido molhado vem do fundo da sala. A Aberração arrasta o corpo, feito de pedaços que ainda parecem vivos e conscientes."],
+          [1,"Deusa das Mil Faces",40,7,"Magia","Uma luz nasce sobre o altar e, dentro dela, um rosto muda a cada piscada. A Deusa das Mil Faces escolhe a que mais vai te assustar."],
+          [1,"Deus da Destruição",40,8,"","O ar vibra e as paredes racham em fios de poeira. O Deus da Destruição entra devagar, sem pressa de acabar com tudo."],
+          [1,"Anjo da Vingança",22,8,"Magia","Todas as velas acendem de uma vez. O Anjo da Vingança abre as asas, e a sombra delas cobre a sala inteira."]],
     arma:[["Panela","1d6-1"],["Facão","1d6"],["Espada","1d6+1"],["Martelo","1d6+1"],["Maça","1d6+1"],["Montante","1d6+3",1]]},
   5:{n:"Templo",a:"O",
-    intro:"Raízes e trepadeiras abraçam um templo de pedra clara, tão bonito que parece ter nascido do bosque. Uma escadaria curta leva ao pórtico, onde o silêncio é completo.",
+    intro:"O bosque cresceu por cima do templo e também por dentro dele. Você pisa em lajes cobertas de musgo, em um corredor onde o vento sussurra entre as colunas. Duas portas se abrem de cada lado, todas entalhadas com folhas.",
     start:"corr4",
-    trap:[TRAP_BLADE,["dmg","Um martelo gigante sai do teto.",5],TRAP_PIT,TRAP_DART,TRAP_NADA,TRAP_NADA],
+    trap:[TRAP_BLADE,["dmg","Um martelo enorme despenca do teto.",5],TRAP_PIT,TRAP_DART,TRAP_NADA,TRAP_NADA],
     cont:C_SAN, mon:M_TEM,
     tes:["Estatueta Sinistra (vale 3 moedas na cidade)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
-    mar:["Poção da Cor que Veio do Além (cabelo fica com uma cor aleatória)",LUCK,FURY,"Poção Mão na Roda (cria um novo braço)",KEY_M,"Safira da Magia (aprende uma Magia Básica aleatória)"],
-    mag:["[Armadura] do Cultista (descarte e ignore uma Armadilha)","[Armadura] de Escamas (dano +1 contra Serpentes)","[Armadura] do Demônio Infernal (+3 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Cósmica (se cair 1, abre um Portal)","[Arma] Vorpal (mata na hora quando cai 6 no dado)"],
-    boss:[[1,"Deus Tentáculo",20,6,"Regeneração","De um grande fosso no centro da sala, sai o grande Deus Tentáculo."],
-          [1,"Besta Sangrenta",23,4,"Ponto Fraco","A pilha de corpos de cultistas acaba se soldando e formando a Besta Sangrenta."],
-          [1,"Terror Sussurrante",40,2,"","Dentro da sala vazia está apenas um pequeno gatinho. Mas não se engane, este é o Terror Sussurrante."],
-          [3,"Vigia",10,3,"","Três estátuas gigantes no fundo da sala. Seus olhos abrem e se revelam como os Três Vigias."],
-          [1,"Lorde Demônio",30,6,"Fogo","Surgindo do fogo do inferno, o Lorde Demônio quer levar sua alma."],
-          [1,"Deus Serpente",30,3,"Veneno","Cobrindo a sala com seu corpo de serpente, o Deus Serpente estava te esperando."]],
+    mar:["Poção do Arco-Íris Distante (o cabelo muda para uma cor aleatória)",LUCK,FURY,"Poção Mão na Roda (cria um novo braço)",KEY_M,"Safira da Magia (aprende uma Magia Básica aleatória)"],
+    mag:["[Armadura] do Cultista (descarte e ignore uma Armadilha)","[Armadura] de Escamas (dano +1 contra Serpentes)","[Armadura] do Demônio Infernal (+3 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] Cósmica (se o dado cair 1, abre um Portal)","[Arma] Vorpal (mata o alvo se o dado cair 6)"],
+    boss:[[1,"Deus Tentáculo",20,6,"Regeneração","O chão geme e uma rede de braços escuros sobe do fosso, tateando o ar. O Deus Tentáculo vem atrás do cheiro de gente."],
+          [1,"Besta Sangrenta",23,4,"Ponto Fraco","Um estalo úmido ecoa. Os corpos de cultistas amontoados se unem, e a Besta Sangrenta abre os olhos."],
+          [1,"Terror Sussurrante",40,2,"","Um gatinho te encara do centro da sala e ronrona. O ronronar vira um cochicho em línguas mortas: é o Terror Sussurrante."],
+          [3,"Vigia",10,3,"","Três estátuas viradas para a porta piscam ao mesmo tempo. Os Três Vigias agora te encaram e não perdem nada do que você faz."],
+          [1,"Lorde Demônio",30,6,"Fogo","O chão rachado vomita fogo e enxofre. O Lorde Demônio caminha pelas chamas e estende a mão: ele só quer a sua alma."],
+          [1,"Deus Serpente",30,3,"Veneno","Um chiado seco percorre a sala. O Deus Serpente enrola o corpo em volta de você, devagar, como quem fecha uma porta."]],
     arma:[["Serrote","1d6-1"],["Sabre","1d6"],["Kukri","1d6"],["Cimitarra","1d6+1"],["Maça","1d6+1"],["Espada","1d6+1"]]},
   6:{n:"Calabouço",a:"O",
-    intro:"Entre os restos de um castelo que ruiu há séculos, uma argola de ferro marca um alçapão no chão. Do buraco sobe um bafo úmido, com cheiro de ferrugem.",
+    intro:"Sobre os escombros de um castelo, uma argola enferrujada prende uma tampa de ferro no chão. Ao erguê-la, sobe um cheiro de ferro velho e água parada. Degraus gastos levam a um patamar apertado, fechado por uma porta de grades.",
     start:"stairs",
     trap:[TRAP_BLADE,["dmg","Pedras desabam do teto.",5],TRAP_PIT,TRAP_DART,TRAP_NADA,TRAP_NADA],
     cont:C_PAL, mon:M_PAL,
     tes:[LIFE,"@scroll",JEWEL,"@arma","@mar","@mag"],
     mar:["Apito Goblin (Goblins fogem ao ouvir)",LUCK,FURY,"Poção da Salamandra (recupera braço perdido)",KEY_M,LAMP],
-    mag:["[Armadura] Goblinóide (-2 PV)","[Armadura] da Força (sempre causará +1 de dano)","[Armadura] Élfica (+2 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] do Dragão (ignora o efeito Fogo)","[Arma] Vorpal (mata na hora quando cai 6 no dado)"],
-    boss:[[1,"Serpente de Fogo",20,3,"Fogo","Andando de um lado para o outro está a terrível Serpente de Fogo."],
-          [1,"Vespa Rainha",22,4,"Veneno","Corpos de goblins cobrem o chão e no centro está a Vespa Rainha."],
-          [2,"Cão Infernal",10,3,"Fogo","Parados no centro da sala estão os 2 Cães Infernais."],
-          [1,"Medusa",20,4,"Paralisar","Estátuas por todos os lados. Com um sorriso maligno a Medusa te aguarda ali."],
-          [1,"Ogro Maldito",20,7,"","Você enxerga o Ogro Maldito destruindo todas as mobílias da sala."],
-          [1,"Dragão",28,7,"Fogo","No centro da sala está um imenso e assustador Dragão."]],
+    mag:["[Armadura] Goblinóide (-2 PV)","[Armadura] da Força (sempre causará +1 de dano)","[Armadura] Élfica (+2 PV)","[Arma] da Destruição (causa +2 de dano)","[Arma] do Dragão (ignora o efeito Fogo)","[Arma] Vorpal (mata o alvo se o dado cair 6)"],
+    boss:[[1,"Serpente de Fogo",20,3,"Fogo","O calor te empurra para trás. A Serpente de Fogo se arrasta pelo chão deixando um rastro de pedra incandescente."],
+          [1,"Vespa Rainha",22,4,"Veneno","Um zumbido grave faz seus dentes vibrarem. Entre cadáveres de goblins, a Vespa Rainha paira, com o ferrão pingando veneno."],
+          [2,"Cão Infernal",10,3,"Fogo","Dois latidos rachados ecoam e brasas voam pelo ar. Os 2 Cães Infernais baixam a cabeça e avançam juntos."],
+          [1,"Medusa",20,4,"Paralisar","Há estátuas demais nesta sala, todas com cara de susto. A Medusa assobia baixinho, esperando que você olhe."],
+          [1,"Ogro Maldito",20,7,"","Madeira estala e móveis voam pela sala. O Ogro Maldito, furioso, só percebe você na porta quando vira o rosto."],
+          [1,"Dragão",28,7,"Fogo","A pedra esquenta sob seus pés e um ronco enorme sacode o salão. O Dragão levanta a cabeça do tesouro e abre os olhos, devagar."]],
     arma:[["Espeto","1d6-1"],["Facão","1d6"],["Lança","1d6+1"],["Lança","1d6+1"],["Lança Longa","1d6+2",1],["Lança Longa","1d6+2",1]]}
 };
 for(const k in DUNGEONS){ const D = DUNGEONS[k]; D.corr = D.corr || ["S1","M1","M1","L2","G2","E"]; D.room = D.room || SEG_ROOM; }
@@ -804,23 +804,23 @@ for(const k in DUNGEONS){ const D = DUNGEONS[k]; D.corr = D.corr || ["S1","M1","
    Cidadela dos Anões, Pirâmide, Zigurate, Laboratório e Necrópole
    ========================================================= */
 SHAPES.C3L = {n:"Corredor largo com três portas",k:"corr",w:1,d:4,doors:3};
-SHAPES.C1F = {n:"Corredor com uma porta no fundo",k:"corr",w:1,d:4,doors:1};
+SHAPES.C1F = {n:"Corredor que termina em uma porta",k:"corr",w:1,d:4,doors:1};
 SHAPES.CST = {n:"Escadaria curta",k:"stairs",w:1,d:2,doors:1};
-const TRAP_DECAP = (t) => ["decap", t || "Você é decapitado por uma lâmina."];
-const TRAP_ACID = ["acid","Ácido esguicha do teto e destrói uma peça de armadura que você estiver vestindo."];
-const TRAP_STAKES = ["dmg","Você cai em um buraco com estacas.",3];
+const TRAP_DECAP = (t) => ["decap", t || "Uma lâmina corta a sua cabeça. Sua jornada acaba aqui."];
+const TRAP_ACID = ["acid","Um jato de ácido cai do teto e derrete uma peça da armadura que você veste."];
+const TRAP_STAKES = ["dmg","Você despenca em um buraco cheio de estacas.",3];
 const SEC_BASE = ["trap","nada","nada","chest","chest","stair"];
 const PURIF = "Poção da Purificação (retira uma Maldição)";
 const MAD = "Poção do Louco (ganha 3 Magias Básicas)";
 Object.assign(DUNGEONS, {
   7:{n:"Cidadela",a:"A",
-    intro:"Esta fortaleza foi talhada na própria rocha da montanha. No vão da entrada, dois guardiões de pedra, de barbas trançadas e machados cruzados, parecem esperar ordens que nunca vieram.",
+    intro:"A montanha foi esculpida por mãos pacientes: um portal enorme, vigiado por dois guardas de pedra de tranças compridas e machados cruzados. Atrás dele fica um salão quadrado e amplo, com uma fonte seca no meio. Há três portas em cada parede lateral, e o eco de martelos que não batem mais.",
     start:"cidadela", st:["C1","C2","C2","C2","C3","C3L"], sec:SEC_BASE,
-    trap:[TRAP_DECAP(),["dmg","Um martelo gigante sai do teto.",5],TRAP_STAKES,["dmg","Um dardo sai da parede.",1],["dmg","Um dardo sai da parede.",1],TRAP_NADA],
-    cont:[["Troféus de caça de monstros subterrâneos.",""],["Cozinha destruída e 1d6 moedas.","cs"],["Cama com um Baú ao lado.","xs"],
-      ["Armário com 2 Tesouros.","tt"],["Escrivaninha com 1 Baú.","x"],["Estandartes de guerra cheios de pó.","s"],
-      ["Sala de treinamento com um Tesouro.","t"],["Depósito de Lixo.","s"],["Arsenal com 2d6 Tesouros.","t2"],
-      ["Grande mesa com papéis e mapas.","s"],["Sala de tortura com ossos de orcs.","s"]],
+    trap:[TRAP_DECAP(),["dmg","Um martelo enorme despenca do teto.",5],TRAP_STAKES,["dmg","Um dardo sai da parede.",1],["dmg","Um dardo sai da parede.",1],TRAP_NADA],
+    cont:[["Troféus de monstros caçados nas profundezas.",""],["Cozinha destruída e 1d6 moedas.","cs"],["Cama de dossel com um Baú aos pés.","xs"],
+      ["Armário com 2 Tesouros.","tt"],["Escrivaninha com 1 Baú.","x"],["Bandeiras de guerra empoeiradas.","s"],
+      ["Salão de treino com um Tesouro.","t"],["Depósito de Lixo.","s"],["Arsenal com 2d6 Tesouros.","t2"],
+      ["Mesa comprida coberta de cartas e plantas.","s"],["Câmara de suplícios com ossos de orcs.","s"]],
     mon:[["1","Líder Orc","Líderes Orcs",12,5,"Espólios, Horda"],["3","Orc","Orcs",6,3,"Espólios"],["2","Orc","Orcs",6,3,"Espólios"],
       ["1","Orc","Orcs",6,3,"Espólios"],["1d6","Goblin","Goblins",3,1,"Explosivo"],null,null,
       ["2","Esqueleto de Anão","Esqueletos de Anão",4,3,"Morto-Vivo"],["1","Fantasma Anão","Fantasmas Anões",6,4,"Intangível"],
@@ -828,47 +828,47 @@ Object.assign(DUNGEONS, {
     tes:["Estatueta Anã (vale 6 moedas na cidade)","Barril de Cerveja Anã (recupera 5 PV)",JEWEL,"Jóia muito valiosa (vale 150 moedas na cidade)","@mar","@mag"],
     mar:["Braceletes dos Anões (3 PV)","Ombreiras dos Anões (4 PV)","Capacete para Tochas (3 PV; encaixa tochas e libera a mão)","Facão Orc (Dano 1d6+1)","Chifre de Guerra (aumenta seu dano em +1)","Cabeça do Rei Orc (Orcs causam -1 de dano)"],
     mag:["Anel do Morto (Maldição; não pode usar Armadura)","Martelo Anão (Dano 1d6; +2 contra Orc)","Machado Anão (Dano 1d6+1; +2 contra Orc)","Capa do Rei Anão (dano +1 contra Orc)","Picareta de Guerra Anão (Dano 1d6+2)","Peitoral dos Anões (10 PV; ignora Veneno)"],
-    boss:[[1,"A Morte",50,3,"Morte Súbita","A Morte estava esperando por você."],
-          [1,"Ignarrok",40,6,"Fogo","De dentro de um imenso buraco aberto no chão do salão, o demônio Ignarrok aparece."],
-          [1,"Minotauro",30,7,"Horda","Apoiado em um imenso machado, o Minotauro está sentado em um trono de ossos de anões."],
-          [1,"Espírito do Rei Anão",20,5,"Intangível","A sala é muito fria. Ao fundo, sentado em um trono de pedra, está o Espírito do Rei Anão."],
-          [1,"Líder Xamã Orc",20,2,"Magia, Horda","O Líder Xamã Orc está cercado de 3 Orcs.",["3","Orc","Orcs",6,3,""]],
-          [1,"Rei Amaldiçoado",30,7,"Necromancia","O antigo rei anão foi corrompido pela morte e agora é o Rei Amaldiçoado."]],
+    boss:[[1,"A Morte",50,3,"Morte Súbita","Tudo fica em silêncio. A Morte confere uma lista e faz um risco ao lado do seu nome."],
+          [1,"Ignarrok",40,6,"Fogo","O salão inteiro estremece e o chão se abre em brasa. Das profundezas sobe Ignarrok, um demônio que ri alto de tudo."],
+          [1,"Minotauro",30,7,"Horda","Um mugido de guerra rebate nas paredes de pedra. O Minotauro bate o machado no trono de ossos de anões, avisando que o caminho acabou."],
+          [1,"Espírito do Rei Anão",20,5,"Intangível","Seu hálito vira fumaça e o frio morde os dedos. O Espírito do Rei Anão pousa a mão translúcida no cabo do machado e ergue o queixo."],
+          [1,"Líder Xamã Orc",20,2,"Magia, Horda","Tambores batem e a fumaça de ervas enche a sala. O Líder Xamã Orc murmura uma canção, protegido por 3 Orcs de lança em punho.",["3","Orc","Orcs",6,3,""]],
+          [1,"Rei Amaldiçoado",30,7,"Necromancia","Uma coroa de ferro enferrujado reluz no escuro. Já foi um rei justo, mas agora o Rei Amaldiçoado só obedece à morte."]],
     relic:{n:"Relíquia Anã", list:["Estandarte do Império Anão (encaixado no Peitoral, dá +1 de dano)","Picareta da Aniquilação (Dano 1d6+2; ao matar uma criatura, causa +2 na próxima igual)","Machado Pesado das Profundezas (Dano 1d6+4; Duas Mãos; +3 contra Demônios)","Marreta do Deus Anão (Dano 1d6+5; Duas Mãos)","Elmo do Rei Anão (11 PV)","Machado do Rei Anão (Dano 1d6+3; +1 contra Orc)"]},
     arma:null},
   8:{n:"Pirâmide",a:"A",
-    intro:"Uma pirâmide de blocos amarelados se ergue da areia, com um dos lados quase soterrado pelas dunas. Perto da base, uma fresta estreita revela um corredor escuro.",
+    intro:"O vento do deserto cobre e descobre esta entrada a cada dia. Entre dois blocos, uma abertura baixa dá para uma escada curta, quente e abafada. No fim dela, uma porta de pedra com hieróglifos quase apagados.",
     start:"stairs", sec:["trap","trap","chest","chest","chest","stair"],
-    trap:[["death","Um enorme bloco de pedra cai em cima de você."],["mon","Levantam soldados mumificados!",["1d6","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],["mon","Levantam soldados mumificados!",["1d6","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],
-      ["mon","Levanta uma múmia!",["1","Múmia","Múmias",4,1,"Morto-Vivo"]],["pit","Uma nuvem de gás faz você desmaiar. Gaste 1 tocha."],TRAP_NADA],
-    cont:[["Sarcófago com 2d6 Tesouros.","t2"],["Estátuas de deuses animais.",""],["Um poço no centro da sala.","s"],
-      ["Parede coberta por desenhos de deuses animais.","s"],["Estátua quebrada de algum deus animal.",""],["Sarcófago com Baú dentro.","x"],
-      ["Vários vasos com desenhos de deuses animais.","s"],["Parede coberta por desenhos de deuses animais.","s"],["Dezenas de velas por todos cantos.","s"],
-      ["Estátua de um deus com cabeça de crocodilo.","s"],["Sarcófago com 2d6 Tesouros.","t2"]],
+    trap:[["death","Um bloco de pedra maciça cai sobre você. Não sobrou muito para contar a sua história..."],["mon","Levantam soldados mumificados!",["1d6","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],["mon","Levantam soldados mumificados!",["1d6","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],
+      ["mon","Levanta uma múmia!",["1","Múmia","Múmias",4,1,"Morto-Vivo"]],["pit","Um gás espesso te derruba. Gaste 1 tocha."],TRAP_NADA],
+    cont:[["Sarcófago com 2d6 Tesouros.","t2"],["Estátuas de deuses animais.",""],["Um poço no meio da sala.","s"],
+      ["Parede pintada com deuses de feições animais.","s"],["Estátua partida de um deus com cara de bicho.",""],["Sarcófago com Baú dentro.","x"],
+      ["Vasos decorados com deuses de feições animais.","s"],["Parede pintada com deuses de feições animais.","s"],["Velas derretidas em cada canto.","s"],
+      ["Estátua de uma divindade com focinho de crocodilo.","s"],["Sarcófago com 2d6 Tesouros.","t2"]],
     mon:[["1","Sacerdotisa Mumificada","Sacerdotisas Mumificadas",7,2,"Magia"],["3","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"],
       ["2","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"],["2","Sentinela de Aço","Sentinelas de Aço",8,3,""],
       ["1d6","Escaravelho Gigante","Escaravelhos Gigantes",3,2,""],null,null,["1d6","Escorpião","Escorpiões",2,1,"Veneno"],
       ["3","Sentinela de Aço","Sentinelas de Aço",8,3,""],["1","Estátua do Deus Chacal","Estátuas do Deus Chacal",10,3,"Corpo de Pedra"],
       ["1","Aranha Gigante","Aranhas Gigantes",10,4,"Paralisar"]],
     tes:["Estatueta de Ouro (vale 3d6 moedas na cidade)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
-    mar:["Gato Mumificado (rerrola uma vez uma Armadilha)","Colar do Rei Antigo (Múmias causam -1 de dano)","Amuleto do Escaravelho (ignora armadilhas em baús)","Chapéu do Sol (ganha 1 tocha sempre que matar um Escorpião)","@armor","@arma"],
-    mag:["[Armadura] do Deus Chacal (Maldição; não pode recuperar PV)","[Armadura] da Deusa Coruja (sabe uma Magia Avançada)","[Armadura] do Rei do Deserto (+2 PV)","Coquilha Beltrâmica (afugenta Escorpiões)","[Arma] do Rei do Deserto (+4 contra Corpo de Pedra)","[Arma] das Setenta Noites (se cair 6, paralisa o alvo por 2 turnos)"],
-    boss:[[1,"Imperador Escorpião",30,3,"Veneno","Nuvem esverdeada cobre a sala. Deitado sobre um altar está o Imperador Escorpião."],
-          [1,"Rei do Deserto",20,7,"Morto-Vivo","De dentro de um sarcófago sai o Rei do Deserto."],
-          [1,"Rainha Eterna",12,1,"Magia","Ali está a Rainha Eterna e seus 10 Soldados Mumificados.",["10","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],
-          [1,"Miragem Maldita",12,5,"Intangível","Uma imagem monstruosa surge no meio da sala. Esta é a Miragem Maldita."],
-          [1,"Escaravelho Gigante Alado",60,3,"Fogo","Ali está o assustador Escaravelho Gigante Alado."],
-          [1,"Deus Chacal",50,7,"Necromancia","De pé no meio da sala, segurando suas duas kopesh, está o Deus Chacal."]],
+    mar:["Gato Mumificado (rerrola uma vez uma Armadilha)","Colar do Rei Antigo (Múmias causam -1 de dano)","Amuleto do Escaravelho (ignora armadilhas em baús)","Chapéu do Sol (rende 1 tocha a cada Escorpião morto)","@armor","@arma"],
+    mag:["[Armadura] do Deus Chacal (Maldição; não pode recuperar PV)","[Armadura] da Deusa Coruja (sabe uma Magia Avançada)","[Armadura] do Rei do Deserto (+2 PV)","Coquilha Beltrâmica (afugenta Escorpiões)","[Arma] do Rei do Deserto (+4 contra Corpo de Pedra)","[Arma] das Setenta Noites (com 6 no dado, o alvo fica paralisado por 2 turnos)"],
+    boss:[[1,"Imperador Escorpião",30,3,"Veneno","A areia range sob suas botas. Um estalo seco soa em volta do altar, e o Imperador Escorpião levanta a cauda, pronto para golpear."],
+          [1,"Rei do Deserto",20,7,"Morto-Vivo","Um vento quente apaga as tochas. A tampa do sarcófago desliza, e o Rei do Deserto estica as ataduras como quem acorda de uma soneca de mil anos."],
+          [1,"Rainha Eterna",12,1,"Magia","Ataduras secas roçam o chão. A Rainha Eterna ergue o cetro, e 10 Soldados Mumificados se alinham atrás dela.",["10","Soldado Mumificado","Soldados Mumificados",5,2,"Morto-Vivo"]],
+          [1,"Miragem Maldita",12,5,"Intangível","O ar treme e a sala parece se dobrar. Uma forma que muda de tamanho se firma diante de você: a Miragem Maldita."],
+          [1,"Escaravelho Gigante Alado",60,3,"Fogo","Um zumbido metálico vem de cima. O Escaravelho Gigante Alado desce em círculos, com a carapaça brilhando como ouro velho."],
+          [1,"Deus Chacal",50,7,"Necromancia","Um latido seco ecoa e duas lâminas curvas brilham no escuro. O Deus Chacal, de kopesh em punho, sorri para você."]],
     arma:[["Cetro","1d6-1"],["Kukri","1d6"],["Katar","1d6"],["Kopesh","1d6+1"],["Foice","1d6+1"],["Cajado","1d6+1",1]],
     armorT:{1:["Elmo",3,"Máscara Mortuária"],2:["Braceletes",2],3:["Botas",3],4:["Ombreiras",3],5:["Elmo",4],6:["Peitoral",10]}},
   9:{n:"Zigurate",a:"O",
-    intro:"Terraços de pedra sobem degrau por degrau até uma plataforma no topo. No centro dela, uma escadaria interna desce para um poço de fundo invisível.",
+    intro:"No topo do zigurate, uma abertura quadrada engole os degraus que descem. Lá embaixo fica uma sala quadrada, com o chão marcado por símbolos de sol e de lua e uma porta em cada parede.",
     start:"zig", st:["C1","C1","C2","C2","C3","C3"], corr:["S1","M1","M1","M1","L2","G2"], room:["GP","GP","C1F","C1F","E","E"], sec:SEC_BASE,
-    trap:[TRAP_DECAP(),TRAP_ACID,TRAP_STAKES,["rmon","Abre uma passagem e sai um monstro!"],["rmon","Abre uma passagem e sai um monstro!"],TRAP_NADA],
-    cont:[["Cadáveres de diversas raças pendurados nas paredes.",""],["Ossada de uma serpente gigante.","s"],["Cama com um Baú ao lado.","x"],
-      ["Armários com vestimentas feitas de penas coloridas.",""],["Altar de sacrifício.","s"],["Sala vazia.",""],
-      ["Teto coberto por desenhos de estrelas.",""],["Dois sarcófagos. Cada um pode ter uma Passagem Secreta.","s2"],["Sala de ornamentos com 1d6 Tesouros.","t1"],
-      ["Grande mesa com um banquete apodrecido.","s"],["Sala de tortura com ossos de goblins.","s"]],
+    trap:[TRAP_DECAP(),TRAP_ACID,TRAP_STAKES,["rmon","Uma passagem se abre e um monstro avança!"],["rmon","Uma passagem se abre e um monstro avança!"],TRAP_NADA],
+    cont:[["Corpos de várias raças pendurados nas paredes.",""],["Ossada de uma serpente gigante.","s"],["Cama de dossel com um Baú aos pés.","x"],
+      ["Guarda-roupas cheios de trajes de penas coloridas.",""],["Altar de sacrifício.","s"],["Sala vazia.",""],
+      ["Constelações pintadas no teto.",""],["Dois sarcófagos. Cada um pode ter uma Passagem Secreta.","s2"],["Sala de ornamentos com 1d6 Tesouros.","t1"],
+      ["Mesa comprida com um banquete podre.","s"],["Câmara de suplícios com ossos de goblins.","s"]],
     mon:[["1","Chefe Javalídeo","Chefes Javalídeos",15,5,"Espólios"],["3","Guerreiro Javalídeo","Guerreiros Javalídeos",6,3,"Espólios"],
       ["2","Guerreiro Javalídeo","Guerreiros Javalídeos",6,3,"Espólios"],["1","Goblin Assassino","Goblins Assassinos",3,3,"Explosivo"],
       ["1d6","Goblin","Goblins",3,1,"Explosivo"],null,null,["1","Pantera","Panteras",5,4,""],
@@ -877,21 +877,21 @@ Object.assign(DUNGEONS, {
     tes:["Fruta Estranha (se comer, recupera o uso de uma Magia)",LIFE,"@scroll","Ornamento de Ouro e Jóias (vale 100 moedas na cidade)","@mar","@mag"],
     mar:["Bebida Doce Viciante (recupera 1 PV)","Peitoral Emplumado (8 PV)","Botas Emplumadas (3 PV; gasta só 1 provisão em Pântanos)","Capacete de Crocodilo (5 PV)","Pedra das Estrelas (gaste 1 provisão e rerrole um Evento de viagem)",PURIF],
     mag:["Anel do Crocodilo (Maldição; você fica com escamas)","Anel do Emplumado (Maldição; os pelos viram penas)","Máscara da Coruja (1 PV; ignora Intangível)","Adaga de Sacrifício do Deus Sol (Dano 1d6; +2 dentro de Santuários)","Capacete de Crocodilo (Dano 1d6+2)","Capacete do Deus Sol (10 PV)"],
-    boss:[[1,"Medusa",20,7,"Paralisar","Atrás de um altar de pedra está a Medusa, esperando por você."],
-          [1,"Crânio Sagrado",20,6,"Regeneração","O chão está coberto de muco esverdeado. Do meio do muco surge o Crânio Sagrado."],
-          [1,"Gruzak",30,7,"Horda","No meio da sala está Gruzak, o Deus dos Orcs."],
-          [1,"Pavão de Mil Olhos",17,5,"Magia","Um cheiro de ódio vem dessa sala. Ali está o Pavão de Mil Olhos com seus truques."],
-          [1,"Sacerdotisa das Penas",50,2,"Magia","Segurando o crânio de um tigre, a Sacerdotisa das Penas tenta fazer um ritual."],
-          [1,"Deus Sol",80,8,"Ponto Fraco","Uma luz forte vem da sala. Ali dentro está o Deus Sol."]],
+    boss:[[1,"Medusa",20,7,"Paralisar","Cheiro de incenso e silêncio demais. Atrás do altar, algo sibila: a Medusa afasta os cabelos e espera que você levante os olhos."],
+          [1,"Crânio Sagrado",20,6,"Regeneração","O chão fica escorregadio e verde. Um crânio gigante se ergue do lodo, com os dentes pingando: é o Crânio Sagrado."],
+          [1,"Gruzak",30,7,"Horda","Um grunhido fundo balança o salão. Gruzak, o Deus dos Orcs, bate no peito com os punhos e o chão estremece."],
+          [1,"Pavão de Mil Olhos",17,5,"Magia","Cada pena da cauda abre um olho, e todos olham para você. O Pavão de Mil Olhos balança a cauda e sorri com o bico."],
+          [1,"Sacerdotisa das Penas",50,2,"Magia","Tambores distantes marcam o compasso. A Sacerdotisa das Penas dança em volta de uma fogueira, com o crânio de um tigre erguido ao alto."],
+          [1,"Deus Sol",80,8,"Ponto Fraco","Uma claridade queima os olhos e a sala vira dia. No centro dela, o Deus Sol espera, de braços abertos e sem sombra."]],
     arma:null},
   10:{n:"Laboratório",a:"O",
-    intro:"Uma torre torta e coberta de fuligem foi abandonada às pressas. Vidro quebrado cobre o chão, e o ar tem o cheiro azedo de misturas que ninguém deveria ter feito.",
+    intro:"A torre pende para um lado como se estivesse cansada, e a fuligem cobre tudo, até as janelas. No pátio, cacos de frascos brilham em cores que não existem. Uma escada em espiral desce até uma porta de madeira com um aviso riscado a carvão: \"não abra\".",
     start:"stairs", st:["C1","C1","C2","C2","C3","C3"], corr:["S1","M1","M1","M1","L2","G2"], room:["GP","GP","C1F","C1F","E","E"], sec:SEC_BASE,
-    trap:[["arm","Uma lâmina corta uma das suas mãos."],TRAP_ACID,TRAP_STAKES,["mon","Surge uma Orbe Gelatinosa!",["1","Orbe Gelatinosa","Orbes Gelatinosas",9,3,"Regeneração"]],TRAP_NADA,TRAP_NADA],
-    cont:[["Armários com corpos de criaturas empalhadas e em jarros de vidro.","s"],["Mesa com um corpo humano seco.","s"],["Três celas com animais mortos.","s"],
-      ["Armário com 1d6 Tesouros.","t1"],["Grande biblioteca de livros de alquimia.",""],["Grande mesa com 1d6 Tesouros.","t1"],
-      ["Mesa com alguns livros e anotações.",""],["Grande caldeirão com um líquido estranho.","k"],["Poço coberto por lixo e 1 Tesouro.","t"],
-      ["Mesa com diversos itens de cozinha.","s"],["Quarto com uma coroa sob a cama e um Baú.","x"]],
+    trap:[["arm","Uma lâmina leva embora uma das suas mãos."],TRAP_ACID,TRAP_STAKES,["mon","Surge uma Orbe Gelatinosa!",["1","Orbe Gelatinosa","Orbes Gelatinosas",9,3,"Regeneração"]],TRAP_NADA,TRAP_NADA],
+    cont:[["Armários com corpos de criaturas empalhadas e em jarros de vidro.","s"],["Mesa com um cadáver humano ressecado.","s"],["Três celas com animais mortos.","s"],
+      ["Armário com 1d6 Tesouros.","t1"],["Biblioteca repleta de tratados de alquimia.",""],["Grande mesa com 1d6 Tesouros.","t1"],
+      ["Mesa com livros e papéis rabiscados.",""],["Grande caldeirão com um líquido estranho.","k"],["Poço entupido de lixo com 1 Tesouro.","t"],
+      ["Mesa com utensílios de cozinha.","s"],["Dormitório com um Baú e uma coroa guardada debaixo da cama.","x"]],
     mon:[["1","Brutamontes Remendado","Brutamontes Remendados",40,3,"Morto-Vivo, Ponto Fraco"],["1","Olho Errante","Olhos Errantes",20,2,"Paralisar"],
       ["2","Zumbi Tóxico","Zumbis Tóxicos",4,3,"Morto-Vivo, Veneno"],["1","Zumbi Tóxico","Zumbis Tóxicos",4,3,"Morto-Vivo, Veneno"],
       ["1d6","Móvel Mímico","Móveis Mímicos",2,1,""],null,null,["1","Orbe Gelatinosa","Orbes Gelatinosas",9,3,"Regeneração"],
@@ -899,29 +899,29 @@ Object.assign(DUNGEONS, {
     tes:["Poção de Mana (recupera o uso de todas as Magias)",LIFE,"@scroll","Frasco com Pó de Ouro (vale 20 moedas na cidade)","@mar","@pot"],
     mar:["Poção do Lugar Distante (vá para qualquer lugar já descoberto do mundo)",PURIF,"Peitoral de Couro (6 PV; carrega até 3 poções a mais)","Máscara do Alquimista (3 PV)","Espada do Rei Alquimista (Dano 1d6; +3 contra quem tem Veneno)","Pedra Filosofal (pedra falante; não cala a boca)"],
     pot:["Poção da Mutação (role na tabela de Mutação)","Poção do Goblin (você fica com a aparência de um goblin)","Poção Zumbi (se morrer, volta como zumbi com 1 PV máximo)","Poção da Luminescência (vale como duas tochas)","Poção Mão na Roda (cria um novo braço)",MAD],
-    boss:[[1,"Rei Alquimista",20,5,"Morto-Vivo, Veneno","Fazendo misturas em frascos, o Rei Alquimista está desesperado."],
-          [1,"Criatura de Laboratório",50,3,"Veneno, Paralisar","Feita de partes de criaturas diferentes, ali está a Criatura de Laboratório."],
-          [1,"Orbe de C4",60,2,"Veneno, Explosivo","Nascida de uma grande reação, a Orbe de C4 se bate dentro da sala."],
-          [1,"Fera Tóxica",40,3,"Veneno","O antigo alquimista daqui bebeu muitas poções e se tornou a Fera Tóxica."],
-          [1,"Brasinha",35,4,"Fogo","Ele era um pequenino ladrão até entrar aqui. Agora ele é o Brasinha."],
-          [1,"Rei Alquimista",30,5,"Morto-Vivo, Veneno","Fazendo misturas em frascos, o Rei Alquimista está desesperado."]],
+    boss:[[1,"Rei Alquimista",20,5,"Morto-Vivo, Veneno","Vidro tilinta e fumaça colorida sobe. O Rei Alquimista despeja um líquido em outro, resmungando que está quase acertando a fórmula."],
+          [1,"Criatura de Laboratório",50,3,"Veneno, Paralisar","Uma mesa de aço range. A Criatura de Laboratório se senta devagar, com as costuras estalando, e olha para você como a um irmão."],
+          [1,"Orbe de C4",60,2,"Veneno, Explosivo","Algo zune e quica pelas paredes. A Orbe de C4 deixa um rastro de faíscas, e a melhor ideia é não encostar nela."],
+          [1,"Fera Tóxica",40,3,"Veneno","Bolhas verdes pipocam no chão e um bafo ácido arde nos olhos. A Fera Tóxica, que já foi um alquimista, rosna entre gotas de poção."],
+          [1,"Brasinha",35,4,"Fogo","Uma gargalhada aguda ecoa e uma fagulha corre pela parede. O Brasinha, pequeno e cheio de brasas, aponta o dedo para você."],
+          [1,"Rei Alquimista",30,5,"Morto-Vivo, Veneno","Um frasco estoura e o cheiro de enxofre invade a sala. O Rei Alquimista tosse, ajeita a coroa torta e começa a misturar de novo."]],
     arma:null},
   11:{n:"Necrópole",a:"A",
-    intro:"Um muro baixo cerca um campo de lápides tortas e terra remexida. Ao fundo, um mausoléu de portas duplas parece vigiar tudo, e o silêncio pesa nos ouvidos.",
+    intro:"Lápides tortas se espalham em fileiras que ninguém mais cuida, e em vários túmulos a terra parece ter sido mexida por dentro. Ao pé de um mausoléu, uma escada de pedra desce até um patamar úmido, com uma porta de ferro.",
     start:"stairs", st:["C1","C2","C2","C3","C3","C3"], corr:["S1","M1","L2","G2","E","E"], room:["S1","M","LL","GP","E","E"], sec:["trap","trap","chest","chest","stair","stair"],
-    trap:[TRAP_DECAP("Uma lâmina desce do teto e te decapita."),["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],
-      ["torches","Uma grade cai em você. Para sair, você gasta 1d6 tochas.","1d6"],["dmg","Um dardo sai de uma parede.",1],TRAP_NADA],
+    trap:[TRAP_DECAP("Uma pesada lâmina desce do teto e corta sua cabeça. Mais sorte na próxima encarnação..."),["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],["mon","Levantam esqueletos soldados!",["1d6","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"]],
+      ["torches","Uma grade cai em você. Para sair, você gasta 1d6 tochas.","1d6"],["dmg","Um dardo dispara de uma parede.",1],TRAP_NADA],
     cont:[["Sarcófago vazio com seu nome.",""],["Vários vasos com plantas mortas.",""],["Textos esculpidos pelo chão.","s"],
-      ["Ossos humanos por todas as partes.","s"],["Pilha de ossos e 1d6 moedas.","c"],["Sarcófago com Baú dentro.","x"],
-      ["Vários caixões de madeira.","s"],["Paredes de crânios.","s"],["Dezenas de velas por todos cantos.","s"],
-      ["Estátua quebrada de uma pessoa.","s"],["Sala de Tesouro com 2d6 Tesouros.","t2"]],
+      ["Ossadas humanas espalhadas pelo chão.","s"],["Monte de ossos com 1d6 moedas no meio.","c"],["Sarcófago com Baú dentro.","x"],
+      ["Vários caixões de madeira.","s"],["Paredes de crânios.","s"],["Velas derretidas em cada canto.","s"],
+      ["Estátua quebrada de uma pessoa.","s"],["Câmara forte com 2d6 Tesouros.","t2"]],
     mon:[["1","Lich","Liches",22,6,"Necromancia, Morto-Vivo"],["1","Rei Fantasma","Reis Fantasmas",10,4,"Intangível"],
       ["1","Constructo de Ossos","Constructos de Ossos",20,5,"Morto-Vivo"],["2","Sentinela de Aço","Sentinelas de Aço",8,3,""],
       ["2","Esqueleto Soldado","Esqueletos Soldados",4,2,"Morto-Vivo"],null,null,["2","Sentinela de Aço","Sentinelas de Aço",8,3,""],
       ["1","Aranha Gigante","Aranhas Gigantes",10,4,"Paralisar"],["2","Aranha Gigante","Aranhas Gigantes",10,4,"Paralisar"],
       ["1","Rainha Gume","Rainhas Gume",18,10,""]],
     tes:["Poção de Magia (recupera todos usos de Magia)",LIFE,"@scroll",JEWEL,"@mar","@mag"],
-    mar:["Coroa do Príncipe Degolado (não morre em armadilhas de lâmina)",LUCK,FURY,"Safira da Magia (aprende uma Magia Básica aleatória)","Rubi da Durabilidade (cole em uma armadura para +2 PV)","Rubi de Encantamento (cole em uma arma para +1 de dano)"],
+    mar:["Coroa do Regente Decapitado (protege de armadilhas de lâmina)",LUCK,FURY,"Safira da Magia (aprende uma Magia Básica aleatória)","Rubi da Durabilidade (cole em uma armadura para +2 PV)","Rubi de Encantamento (cole em uma arma para +1 de dano)"],
     mag:[MAD,"Elmo do Rei Anão (11 PV)","Peitoral do Herói dos Pequeninos (13 PV)","Foice da Destruição (Dano 1d6+2)","Tridente Vampírico (Dano 1d6+2; Duas Mãos; recupera 1 PV a cada ataque)","Machado de Batalha Vorpal (Dano 1d6+1; mata na hora quando cai 6 no dado)"],
     bossGen:{
       base:[["Animal",20,3,""],["Esqueleto",12,4,"Morto-Vivo"],["Zumbi",15,5,"Morto-Vivo"],["Fantasma",12,4,"Intangível"],["Necromante",20,4,"Necromancia"],["Lich",25,6,"Necromancia, Morto-Vivo"]],
@@ -935,7 +935,7 @@ Object.assign(DUNGEONS, {
 const MUTATION = {
   comum:[null,"Todos os pelos do seu corpo caíram.","Nasceu uma barba imensa no seu rosto.","Seu cabelo e seus pelos mudaram de cor.","Você mudou de sexo.",null],
   rara:[["poodle","Nasceu um rabo de poodle."],["olho","Brotou um olho no seu umbigo."],["pedra","Sua pele ficou grossa como pedra: +4 PV."],["chifre","Nasceram chifres na sua cabeça: você pode dar Chifradas (1d6)."],["verde","Seu sangue ficou verde: você é imune a Veneno."],["braco","Brotou um braço extra em um dos ombros."]],
-  fatal:[["derrete","Você derreteu, virou uma gosma e morreu."],["explode","Você explodiu em milhares de pedaços."],["zumbi","Sua pele apodreceu e você virou um zumbi: se morrer, volta com metade dos PV máximos."],["fraco","Você ficou muito fraco: -6 PV máximos."],["bolhas","Bolhas brotaram pelo corpo: você não consegue usar armadura."],["dedo","Nasceu um dedo a mais no pé: você não consegue usar botas."]]
+  fatal:[["derrete","Você derreteu, virou uma gosma e morreu."],["explode","Você explodiu em milhares de pedaços."],["zumbi","Sua pele apodreceu e você virou um zumbi: se morrer, volta com metade dos PV máximos."],["fraco","Você ficou muito fraco: -6 PV máximos."],["bolhas","Bolhas brotaram pelo corpo: você não consegue usar armadura."],["dedo","Um dedo extra brota no seu pé e agora as botas não servem."]]
 };
 /* ruínas: tipo de masmorra por terreno; 0 = ainda não disponível, rola de novo */
 const RUINS_TABLE = {
@@ -1104,7 +1104,7 @@ function bumpDmg(d, n){ const m = d.match(/^(\d+d\d+)([+-]\d+)?$/); if(!m) retur
 /* túneis: a ponta do túnel é uma passagem (tun), não uma porta; comporta é uma porta sempre trancada */
 Object.assign(SHAPES, {
   /* Esgotos */
-  TC: {n:"Túnel que acaba em uma comporta",k:"corr",w:1,d:4,doors:0,tun:"t",end:"comp",tmon:true},
+  TC: {n:"Túnel que termina em uma comporta",k:"corr",w:1,d:4,doors:0,tun:"t",end:"comp",tmon:true},
   TSC:{n:"Túnel com uma comporta",k:"corr",w:1,d:4,doors:0,tun:"t",end:"t",side:"comp",tmon:true},
   TS: {n:"Túnel",k:"corr",w:1,d:4,doors:0,tun:"t",end:"t",tmon:true},
   TV: {n:"Túnel em curva",k:"corr",w:1,d:3,doors:0,tun:"t",turn:"t",tmon:true},
@@ -1128,29 +1128,29 @@ const CAVE_BASE = {
   corr:["S1","M1","M1","L2","G2","E"], room:SEG_ROOM, noBoss:true, tunnels:true,
   sec:["trap","nada","chest","chest","calab","hole"],
   trap:[TRAP_SLIDE(10),TRAP_SLIDE(9),TRAP_SLIDE(8),["dmg","Uma estalactite te acerta.",5],["nada","Um tremor, mas nada acontece."],["nada","Um tremor, mas nada acontece."]],
-  cont:[["Está tudo inundado. Gaste 1 tocha para sair desta gruta.","w"],["Um Baú escondido atrás de algumas rochas.","x"],["Uma pequena cachoeira cai do teto e desce pelo chão em direção ao túnel adiante.","s"],
-    ["Um rio atravessa esta gruta, mas é pequeno e com pouca correnteza.",""],["Teto alto pingando muita água.",""],["Estalagmites pontudas no teto.","s"],
-    ["Um Tesouro escondido atrás de algumas rochas.","t"],["Um acampamento abandonado com um Tesouro.","t"],["Muitas rochas no caminho.",""],
-    ["Um buraco no chão parece levar para um Túnel Largo em um novo complexo abaixo.","hole"],["Um Baú estranhamente deixado sobre uma pedra.","x"]],
+  cont:[["Tudo está alagado. Gaste 1 tocha para escapar desta gruta.","w"],["Um Baú escondido por trás de umas pedras.","x"],["Um fio de cachoeira despenca do teto e escorre pelo chão rumo ao túnel.","s"],
+    ["Um riacho manso cruza a gruta.",""],["Teto alto pingando muita água.",""],["Estalagmites pontudas no teto.","s"],
+    ["Um Tesouro escondido por trás de umas pedras.","t"],["Restos de um acampamento com um Tesouro.","t"],["Muitas rochas no caminho.",""],
+    ["Um buraco no chão dá para um Túnel Largo, em um complexo mais abaixo.","hole"],["Um Baú largado, sem explicação, sobre uma pedra.","x"]],
   mon:[["1","Mestre Micélio","Mestres Micélio",20,2,"Espólios, Regeneração"],["5","Funghinho","Funghinhos",4,2,"Espólios, Regeneração"],["3","Funghinho","Funghinhos",4,2,"Espólios, Regeneração"],
     ["1d6","Goblin","Goblins",3,1,"Explosivo"],["1d6","Morcego","Morcegos",1,1,""],null,null,["1","Urso Pardo","Ursos Pardos",13,4,""],
     ["1","Aranha Gigante","Aranhas Gigantes",10,4,"Paralisar"],["3","Bandido","Bandidos",5,2,"Espólios"],["3","Aranha Gigante","Aranhas Gigantes",10,4,"Paralisar"]],
   tes:["@arma",LIFE,"@scroll","Jóia perdida (vale 1d6×10 moedas na cidade)","@mar","@mag"],
-  mar:["Cogumelo Cheiroso (coma e recupere 2 PV)","Pão Mofado Especial (vale como 3 provisões)","Apito Goblin (Goblins fogem ao ouvir)",KEY_M,"Glaive Enferrujada (Dano 1d6+3; Duas Mãos)","Pó da Fuga (gaste e fuja de uma batalha)"],
+  mar:["Cogumelo Cheiroso (coma e recupere 2 PV)","Pão Mofado Especial (vale como 3 provisões)","Apito Goblin (Goblins fogem ao ouvir)",KEY_M,"Glaive Enferrujada (Dano 1d6+3; Duas Mãos)","Pó da Fuga (use para escapar de uma batalha)"],
   mag:["[Armadura] da Risada (Maldição; não pode Mover em Silêncio)","[Armadura] do Azar (Maldição; rerrole os 6 nos ataques)","Marionete Mágica (segura a tocha para você)","Barco Dobrável (pode andar na água)","[Arma] do Mago sem Nome (sabe uma Magia Avançada)","[Arma] do Último Suspiro (dano +4 se estiver com 1 PV)"],
   arma:[["Clava","1d6-1"],["Picareta","1d6"],["Cutelo","1d6"],["Rapieira","1d6+1"],["Maça","1d6+1"],["Machadão","1d6+2",1]],
   boss:[]
 };
 Object.assign(DUNGEONS, {
   12:{n:"Esgotos",a:"Os",
-    intro:"Uma escada de metal escorregadia leva do bueiro ao fundo do esgoto, onde quatro túneis de tijolo se encontram. Em cada um deles, um fio de água turva arrasta o fedor até você. Os caminhos seguem para o norte, o sul, o leste e o oeste.",
+    intro:"Você desce pela escada de ferro de um bueiro e pisa em um piso escorregadio. Quatro túneis de tijolo se encontram aqui, e por todos eles escorre uma água turva e fedida. Dá para seguir pelo norte, pelo sul, pelo leste ou pelo oeste.",
     start:"sewer", st:["TC","TSC","TSC","TS","TV","TE"], corr:["SP","SP","M","SC","SC","TS"], room:["SP","SP","SP","M","M","TS"], noBoss:true, tunnels:true,
     sec:["trap","nada","nada","nada","tres","door"],
-    trap:[["arm","Um dos seus braços é decepado por uma lâmina."],["dmg","Uma explosão!",4],["dmg","Um jorro de ácido.",3],["dmg","Um dardo te acerta.",1],TRAP_NADA,TRAP_NADA],
-    cont:[["Está tudo inundado. Gaste 1 tocha para sair da sala.","w"],["Armário destruído com um Baú dentro.","x"],["Móveis destruídos.","s"],
-      ["8 caixotes empilhados.","k8"],["Pilha de lixo com um Tesouro no meio.","t"],["Sujeira por todos os cantos.","s"],
-      ["Uma cama suja e sinal de fogueira recente.","s"],["Pilha de lixo com um Tesouro no meio.","t"],["Uma escada de metal leva para a superfície.","up s"],
-      ["Um alçapão que leva para um Refúgio.","ref"],["Um Baú perdido.","x"]],
+    trap:[["arm","Uma lâmina arranca um dos seus braços."],["dmg","Uma explosão!",4],["dmg","Um jorro de ácido.",3],["dmg","Um dardo te acerta.",1],TRAP_NADA,TRAP_NADA],
+    cont:[["Tudo está alagado. Gaste 1 tocha para escapar da sala.","w"],["Armário arrebentado com um Baú no fundo.","x"],["Móveis destruídos.","s"],
+      ["8 caixotes empilhados.","k8"],["Montanha de lixo com um Tesouro no meio.","t"],["Sujeira por todos os cantos.","s"],
+      ["Uma cama imunda e vestígios de uma fogueira recente.","s"],["Montanha de lixo com um Tesouro no meio.","t"],["Uma escada de ferro sobe até a superfície.","up s"],
+      ["Um alçapão dá acesso a um Refúgio.","ref"],["Um Baú perdido.","x"]],
     mon:[["1","Enxame de Ratos","Enxames de Ratos",20,2,"Regeneração"],["1","Enxame de Baratas","Enxames de Baratas",26,1,"Regeneração"],["1d6","Goblin","Goblins",3,1,"Explosivo"],
       ["1","Verme dos Esgotos","Vermes dos Esgotos",10,3,"Veneno"],["1d6","Rato Gigante","Ratos Gigantes",2,1,""],null,null,
       ["1","Constructo de Entulho","Constructos de Entulho",15,4,"Ponto Fraco"],["4","Bandido","Bandidos",5,2,"Espólios"],["1","Limo Vivo","Limos Vivos",10,1,"Espólios, Regeneração"],
@@ -1161,13 +1161,13 @@ Object.assign(DUNGEONS, {
     arma:[["Cano","1d6-1"],["Espada","1d6"],["Chave de Boca","1d6"],["Espeto","1d6+1"],["Lança","1d6+1",1],["Marreta","1d6+2",1]],
     boss:[]},
   13:Object.assign({}, CAVE_BASE, {n:"Caverna",a:"A",
-    intro:"A boca da caverna é um vão amplo entre as rochas, e a escuridão lá dentro engole a luz do dia. O ar esfria a cada passo, e as paredes úmidas parecem polidas por séculos de água. Seu único caminho é seguir o túnel largo."}),
+    intro:"Entre rochas cobertas de líquen, uma fenda alta engole a luz do dia. A boca da caverna é uma câmara ampla de paredes lisas, onde o ar esfria e o gotejar da água marca o tempo. Seu único caminho é seguir o túnel largo."}),
   14:Object.assign({}, CAVE_BASE, {n:"Mina",a:"A", mine:true,
-    intro:"Trilhos enferrujados saem de uma entrada escorada por vigas velhas, e um vagonete abandonado ainda repousa sobre eles. Picaretas largadas mostram que os mineiros foram embora às pressas. Seu único caminho é seguir o túnel largo."}),
+    intro:"Um vagonete tombado bloqueia metade da entrada, e as vigas de madeira rangem quando você passa. No chão, picaretas e lampiões largados mostram que os mineiros saíram correndo. Seu único caminho é seguir o túnel largo."}),
   15:Object.assign({}, CAVE_BASE, {n:"Caverna Vulcânica",a:"A", magma:true,
-    intro:"Uma rachadura na encosta do vulcão leva ao interior da montanha, onde o calor aperta o peito. Um brilho vermelho pulsa no fundo, e filetes de lava escorrem devagar pelo chão. Seu único caminho é seguir o túnel largo."}),
+    intro:"A encosta do vulcão se abre em uma fenda, e o calor bate no seu rosto antes mesmo de você entrar. No chão da câmara de entrada, veios de lava pulsam em vermelho. Seu único caminho é seguir o túnel largo."}),
   16:Object.assign({}, CAVE_BASE, {n:"Caverna Aquática",a:"A", octo:true,
-    intro:"Entre corais, uma passagem escura dá para uma gruta meio alagada, de paredes cobertas de algas e conchas brilhantes. A água bate nas pedras com um eco grave. Seu único caminho é seguir o túnel largo."})
+    intro:"Uma passagem entre corais leva a uma gruta alagada até os joelhos. Conchas luminosas forram as paredes, e cada onda volta como um eco grave. Seu único caminho é seguir o túnel largo."})
 });
 DUNGEONS[15].mag = DUNGEONS[6].mag;
 DUNGEONS[16].mag = MEGA_MAG;
@@ -1290,7 +1290,7 @@ let state = null;
 let busy = false;
 let toastMsg = "";
 let rollLog = [];
-const APP_VER = "v34";   /* o build_site.py atualiza este número */
+const APP_VER = "v35";   /* o build_site.py atualiza este número */
 let mapVersion = 1, mapHero = null;
 
 function freshState(){ return {v:1, screen:"title", hero:null, draft:null, cemetery:[], dungeon:null, ui:{}, settings:defaultSettings()}; }
@@ -1748,7 +1748,7 @@ const SHOP_POOL = {
     ()=>({n:"Amuleto dos Mortos (ignora efeito de Mortos-Vivos)", price:30}),
     ()=>({n:LAMP, price:40}),
     ()=>({n:"Safira da Magia (aprende uma Magia Básica aleatória)", price:60}),
-    ()=>({n:"Coroa do Príncipe Degolado (não morre em armadilhas de lâmina)", price:80}),
+    ()=>({n:"Coroa do Regente Decapitado (protege de armadilhas de lâmina)", price:80}),
     ()=>({n:"Poção da Salamandra (recupera braço perdido)", price:60}),
     ()=>({n:SHIELD, price:20}),
     ()=>({n:"Escudo de Ferro (reduz todo dano recebido em 2)", price:80}),
@@ -2067,7 +2067,7 @@ function fixWearable(it){
   crownize(it);
   return it;
 }
-const CROWN_RX = /^Coroa do Príncipe Degolado/;
+const CROWN_RX = /^Coroa do (Príncipe Degolado|Regente Decapitado)/;
 function crownize(it){ if(it && CROWN_RX.test(it.n) && !it.slot){ it.slot = "Elmo"; it.pv = 2; it.magic = true; it.crown = true; } return it; }
 const wearing = rx => !!(state.hero && ARMOR_SLOTS.some(s=>state.hero.armor[s] && rx.test(state.hero.armor[s].n)));
 let rtDT = null;
@@ -2330,15 +2330,15 @@ async function trap(origin){
     const [b] = await roll("Lâmina", 1);
     rollNote(b===1 ? "Golpe mortal" : b===2 ? "Perde um braço" : "Passa raspando");
     if(b===1){
-      if(wearing(CROWN_RX)){ rollNote("Salvo pela Coroa!"); log("Uma lâmina desce do teto. Salvo de perder a cabeça pela Coroa do Príncipe Degolado!"); return true; }
+      if(wearing(CROWN_RX)){ rollNote("Salvo pela Coroa!"); log("Uma lâmina desce do teto. Salvo de perder a cabeça pela Coroa do Regente Decapitado!"); return true; }
       killHero("Uma lâmina desceu do teto"); return false;
     }
     if(b===2){ h.arms = (h.arms||2) - 1; log(`Uma lâmina desce do teto e arranca um dos seus braços. Restam ${h.arms}.`); return true; }
-    log("Uma lâmina desce do teto e passa raspando."); return true;
+    log("Uma lâmina desce do teto e raspa em você."); return true;
   }
   if(t[0]==="dmg"){ log(t[1]); return hurt(t[2], t[1].replace(/\.$/,"")); }
   if(t[0]==="decap"){
-    if(wearing(CROWN_RX)){ rollNote("Salvo pela Coroa!"); log(`${t[1].replace(/\.$/,"")}, mas a Coroa do Príncipe Degolado te salva!`); return true; }
+    if(wearing(CROWN_RX)){ rollNote("Salvo pela Coroa!"); log(`${t[1].replace(/\.$/,"")}, mas a Coroa do Regente Decapitado te salva!`); return true; }
     log(t[1]); killHero(t[1].replace(/\.$/,"")); return false;
   }
   if(t[0]==="death"){ log(t[1]); killHero(t[1].replace(/\.$/,"")); return false; }
@@ -2487,7 +2487,7 @@ async function revealCore(door, quiet){
     door.cst = false;
     const rect = fitRect(lv, door.dir, tx, ty, 1, 2);
     if(rect){
-      const st = makeSeg(lv, "CST", rect, door.dir, {from:door.id, k:"stairs", name:"Escadaria curta", desc:"Uma escadaria curta com uma porta no fundo."});
+      const st = makeSeg(lv, "CST", rect, door.dir, {from:door.id, k:"stairs", name:"Escadaria curta", desc:"Uma escada curta que termina em uma porta."});
       door.to = st.id; addDoor(lv, st, door.dir, 0);
       log(`Você abriu a porta ${DIRNAME[door.dir]}: uma escadaria curta com uma porta no fundo.`);
       moveTo(st.id, true); return;
@@ -2626,7 +2626,7 @@ async function doChest(){
   const cMul = (lep?2:1) * (vela?2:1), tMul = vela ? 2 : 1;
   rollNote(v[0]===1 && v[1]===1 ? "Vazio e com armadilha!" : `${Math.max(...v)*cMul} moedas, ${Math.min(...v)*tMul} tesouro${Math.min(...v)*tMul>1?"s":""}${vela?" (Vela)":""}`);
   if(v[0]===1 && v[1]===1){
-    log(vela ? "O baú estava vazio e ainda ativou uma armadilha! A Vela dos Protetores se apagou à toa." : "O baú estava vazio e ainda ativou uma armadilha!");
+    log(vela ? "O baú estava vazio e, de brinde, disparou uma armadilha! A Vela dos Protetores se apagou à toa." : "O baú estava vazio e, de brinde, disparou uma armadilha!");
     await trap("chest");
   } else {
     const coins = Math.max(...v), tres = Math.min(...v);
@@ -2750,7 +2750,7 @@ async function doBoss(seg){
   if(DT().bossGen){
     const v3 = await roll("Chefe", 3), b = necroBoss(v3);
     rollNote(b.name);
-    seg.desc = `No centro da sala está o ${b.name}.`;
+    seg.desc = [`Um frio profundo cai sobre a sala e o ${b.name} se vira para você.`,`A porta range atrás de você. Na penumbra, o ${b.name} já estava esperando.`,`Passos lentos ecoam. Do fundo da sala vem o ${b.name}.`,`O ar pesa e as tochas tremem: o ${b.name} está bem à sua frente.`,`Algo se move no escuro e ganha forma: o ${b.name}.`][Math.floor(Math.random()*5)];
     seg.mon = {key:b.key, name:b.name, qty:1, pv:b.pv, dano:b.dano, tr:b.tr, list:[{pv:b.pv, max:b.pv}], first:"hero", sneak:false, sneakTried:true, boss:true};
     log(seg.desc); endAction(); return;
   }
@@ -5544,7 +5544,7 @@ async function heroAttack(kind, wn){
   if(/Vampíric[ao]/.test(W.n) && kind !== "horn"){ h.pv = Math.min(h.pvMax, h.pv+1); cLog("A arma vampírica te devolve 1 PV."); }
   if(die === 1 && raceT("goblin")){
     const self = Math.max(0, 5 - (hasClass("Mata-Goblins") ? 2 : 0));
-    cLog("Você tirou 1 e explode! 5 de dano em todos da sala.");
+    cLog("Você tirou 1 e seu corpo explode em pedaços! Todos na sala recebem 5 de dano.");
     for(let i=0;i<c.units.length;i++) if(c.units[i].pv>0) await hitMonster(i, 5, {spell:true});
     h.pv = Math.max(0, h.pv - self); heroHitUntil = performance.now() + 450; cLog(`A explosão te causa ${self} de dano (${h.pv}/${h.pvMax}).`);
     if(h.pv <= 0){ finishDeath("Explodiu como um bom goblin"); return; }
@@ -6132,7 +6132,7 @@ const REALMS = {
   mortos:{n:"Mundo dos Mortos", start:"pa", terr:["ag","ag","mo","pa","pa","pa"],
     loc:[["fog"],["fog"],["fog"],["fog"],["portal"],["portal"]],
     ev:[WMD(WM("A Morte","A Morte",30,3,"Morte Súbita","1","A Morte"),"death"), WM("Alma Penada","Almas Penadas",4,3,"Intangível","1","Alma Penada"), WM("Alma Penada","Almas Penadas",2,2,"Intangível","1","Alma Penada"), WC("Névoa sinistra","A névoa sinistra estraga 1 provisão.","prov",1),
-      {k:"alma", n:"Alma de um aventureiro", txt:"Você encontrou a alma de um antigo aventureiro morto. Se quiser ajudá-lo, role 1d6. Com 6, a alma passa a te seguir e ressuscita quando você voltar ao mundo dos vivos. Com 5 ou menos, ela vai para o Inferno."}]},
+      {k:"alma", n:"Alma de um aventureiro", txt:"Você topa com a alma de um aventureiro que morreu faz tempo. Se quiser ajudar, role 1d6. Com 6, a alma passa a te acompanhar e renasce quando você voltar ao mundo dos vivos. Com 5 ou menos, ela cai no Inferno."}]},
   pesadelum:{n:"Pesadelum", start:"pe", terr:["ms","fe","pe","pe","mo","mo"],
     loc:[["fort","Goblin","Fortaleza Goblin"],["city","Goblin","Cidade Goblin"],["ruins"],["house"],["portal"],["city","Humana","Cidade dos Sobreviventes"]],
     ev:[WM("Dracolich","Dracolichs",30,8,"Necromancia","1","Dracolich"), WMD(WM("Tentáculo","Tentáculos",20,6,"Regeneração","1","Deus Tentáculo"),"sonhos"), WM("Goblin","Goblins",3,1,"Explosivo","1d6","Goblin"),
@@ -6506,18 +6506,18 @@ async function portalEffect(sm, hx, temp){
   }
   if(sm === 11 || sm === 14){
     state.ui.far = true; state.ui.farKind = sm; state.ui.farOrigin = w.realm || "home";
-    wLog(sm === 14 ? "Você parou numa cidade nas nuvens, onde vivem os Homens-Gosma. Eles se oferecem para abrir um novo portal." : "O portal te deixa escolher o destino: qualquer hexágono.");
+    wLog(sm === 14 ? "Você desce em uma cidade flutuante, lar dos Homens-Gosma. Eles se oferecem para abrir outro portal." : "O portal te deixa escolher o destino: qualquer hexágono.");
     return;
   }
   if(sm === 13){
     if(rfl("pw")){ wLog("Você atravessa o portal e nada muda: as planícies que você abrir continuam com água."); return; }
     rset("pw");
-    wLog("Você continua no mesmo lugar, mas agora sempre que abrir uma Planície você encontra Água.");
+    wLog("Você fica onde está, mas a partir de agora toda Planície que revelar terá Água.");
     return;
   }
   if(sm === 15){
     if(!temp && hx && hx.pgold) wLog("Você volta à sala dourada, já sem as moedas.");
-    else { h.coins += 300; if(hx && !temp) hx.pgold = true; wLog("Você chegou a uma sala dourada sem portas. No centro, 300 moedas."); }
+    else { h.coins += 300; if(hx && !temp) hx.pgold = true; wLog("Você cai em uma sala toda dourada, sem portas. No meio dela, 300 moedas."); }
     wLog("Na parede dos fundos há um outro Portal.");
     let s2 = !temp && hx && hx.pdest2 ? hx.pdest2 : await portalRoll();
     if(!temp && hx) hx.pdest2 = s2;
@@ -6592,10 +6592,10 @@ function drinkDream(h){ const a = h.pv; h.pv = Math.max(1, dreamPv(a)); return `
 function doceTreasure(){
   const h = state.hero, v = d6(); let it = null;
   if(v === 1){ h.coins += 1; wLog("Tesouro (1): 100 moedas de chocolate, que valem 1 moeda."); }
-  else if(v === 2){ it = {n:"Poção de Vida Sabor Morango (recupera todos os PV)", magic:true}; wLog("Tesouro (2): uma Poção de Vida Sabor Morango."); }
+  else if(v === 2){ it = {n:"Poção de Vida de Framboesa (recupera todos os PV)", magic:true}; wLog("Tesouro (2): uma Poção de Vida de Framboesa."); }
   else if(v === 3){ it = rollTreasure(DUNGEONS[1]); wLog(`Tesouro (3): um Ovo da Páscoa! Dentro dele há ${it.n.split(" (")[0]}.`); }
   else if(v === 4){ it = itemFrom("Botas de Marshmellow (5 PV)", true); wLog("Tesouro (4): Botas de Marshmellow."); }
-  else if(v === 5){ it = itemFrom("Elmo de Bala de Goma (9 PV)", true); wLog("Tesouro (5): um Elmo de Bala de Goma."); }
+  else if(v === 5){ it = itemFrom("Elmo de Caramelo Duro (9 PV)", true); wLog("Tesouro (5): um Elmo de Caramelo Duro."); }
   else { it = itemFrom("Pirulito Gigante (Dano 1d6+2)", true); wLog("Tesouro (6): um Pirulito Gigante."); }
   if(it) wAddItem(it);
 }
