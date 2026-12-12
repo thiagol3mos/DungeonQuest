@@ -228,7 +228,7 @@ textarea{font-size:16px;font-family:ui-monospace,monospace;min-height:110px;resi
 .pbtn.alt{background:#24315a;color:#f3ead2}
 .pbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0b1024}
 .maptip{position:absolute;left:8px;bottom:6px;font-size:16px;color:var(--ink-soft);background:var(--paper);padding:0 4px;pointer-events:none}
-.etray{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;min-height:0}
+.etray{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;min-height:0;flex-shrink:0}
 .etray:empty{display:none}
 .rg{display:flex;flex-direction:column;align-items:center;gap:4px}
 .rg .dice{display:flex;gap:6px}
@@ -1310,7 +1310,7 @@ let state = null;
 let busy = false;
 let toastMsg = "";
 let rollLog = [];
-const APP_VER = "v36";   /* o build_site.py atualiza este número */
+const APP_VER = "v37";   /* o build_site.py atualiza este número */
 let mapVersion = 1, mapHero = null;
 
 function freshState(){ return {v:1, screen:"title", hero:null, draft:null, cemetery:[], dungeon:null, ui:{}, settings:defaultSettings()}; }
