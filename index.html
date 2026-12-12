@@ -196,6 +196,26 @@ textarea{font-size:16px;font-family:ui-monospace,monospace;min-height:110px;resi
 .strip{display:flex;gap:8px;justify-content:space-between;border:3px solid var(--ink);background:var(--paper);padding:8px 10px}
 .strip span{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
 .strip b{font-family:var(--num);font-size:14px;font-weight:400;letter-spacing:0}
+.strip .pvgrp{display:flex;gap:26px}
+.istrip{align-items:flex-start}
+.istrip .st{flex-direction:row;align-items:flex-start;gap:9px}
+.istrip .sv{display:flex;flex-direction:column;gap:4px}
+.istrip b{font-size:16px;line-height:27px}
+.istrip .pxi{flex:none;display:block}
+.istrip .svA{flex-direction:row;align-items:baseline;gap:7px}
+.istrip .st.off .pxi{opacity:.38;filter:grayscale(.7)}
+.istrip .st.on .pxi{animation:pxFlick .45s steps(2) infinite}
+.istrip .st.mag .pxi{animation:magGlow 1.4s ease-in-out infinite alternate}
+@keyframes pxFlick{50%{transform:scaleY(.92) translateY(1px)}}
+@media (max-width:520px){.istrip{padding:8px 8px}.istrip .pvgrp{gap:12px}.istrip .st{gap:5px}.istrip b{font-size:13px}.istrip .pxi{width:21px;height:auto}.istrip .shp{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.istrip .pxi{animation:none!important}}
+.strip .shp{font-family:var(--num);font-size:11px;font-style:normal;letter-spacing:0;color:var(--muted,#8a8fa8)}
+.strip .shp em{font-style:normal}
+.strip .sw{color:#b9783a}.strip .si{color:#c9d2de}.strip .sg{color:#f2c23a}
+.strip .smag{color:#8fe3ff;background:linear-gradient(90deg,#6fd6ff 0%,#e9fbff 45%,#6fd6ff 60%,#6fd6ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:magShim 1.7s linear infinite,magGlow 1.4s ease-in-out infinite alternate;position:relative}
+@keyframes magShim{from{background-position:120% 0}to{background-position:-100% 0}}
+@keyframes magGlow{from{filter:drop-shadow(0 0 1px #3cbcff)}to{filter:drop-shadow(0 0 4px #5ad0ff)}}
+@media (prefers-reduced-motion:reduce){.strip .smag{animation:none}}
 .mapbox{position:relative;border:3px solid var(--ink);background:var(--paper);height:clamp(280px,48vh,460px);touch-action:none;overflow:hidden}
 .mapbox canvas{width:100%;height:100%}
 .mapctl{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:8px;display:flex;flex-direction:column;gap:6px}
@@ -1290,7 +1310,7 @@ let state = null;
 let busy = false;
 let toastMsg = "";
 let rollLog = [];
-const APP_VER = "v35";   /* o build_site.py atualiza este número */
+const APP_VER = "v36";   /* o build_site.py atualiza este número */
 let mapVersion = 1, mapHero = null;
 
 function freshState(){ return {v:1, screen:"title", hero:null, draft:null, cemetery:[], dungeon:null, ui:{}, settings:defaultSettings()}; }
@@ -1798,6 +1818,28 @@ const bagTools = () => { const f = state.ui.bagFilter; return `<div class="bagto
 const sortBtn = () => `<button class="use" data-act="sortBag" aria-label="Ordenar em ordem alfabética" title="Ordenar A-Z" style="padding:5px 7px;min-height:0;min-width:0;line-height:0">${SORT_ICON}</button>`;
 const lockIcon = on => `<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" shape-rendering="crispEdges">${on ? `<rect x="3" y="0" width="6" height="2" fill="currentColor"/><rect x="2" y="1" width="2" height="5" fill="currentColor"/><rect x="8" y="1" width="2" height="5" fill="currentColor"/>` : `<rect x="5" y="0" width="6" height="2" fill="currentColor"/><rect x="4" y="1" width="2" height="2" fill="currentColor"/><rect x="10" y="1" width="2" height="5" fill="currentColor"/>`}<rect x="0" y="6" width="12" height="8" fill="currentColor"/><rect x="5" y="8" width="2" height="4" fill="var(--paper, #18213d)"/></svg>`;
 const isShield = it => !!it && /^Escudo (de Madeira|de Ferro|Dourado)/.test(it.n);
+function shieldStrip(h, icon){
+  const ph = offs(h).filter(w=>w.shield).map(w=>({v:+((w.n.match(/em (\d)\)/)||[])[1] || 1), c:/Dourado/.test(w.n) ? "sg" : /Ferro/.test(w.n) ? "si" : "sw"}));
+  const mg = h.shield || 0, tot = ph.reduce((a,x)=>a + x.v, 0) + mg;
+  const parts = ph.map(x=>`<em class="${x.c}">${x.v}</em>`).concat(mg ? [`<em class="smag">${mg}</em>`] : []);
+  if(icon) return `<span class="st ${tot ? "" : "off"} ${mg ? "mag" : ""}" title="Escudo" aria-label="Escudo">${stIcon("shield")}<span class="sv svA"><b>${tot || "-"}</b>${tot ? `<i class="shp">(${parts.join("+")})</i>` : ""}</span></span>`;
+  return `<span>Escudo<b>${tot || "-"}</b>${tot ? `<i class="shp">${parts.join("+")}</i>` : ""}</span>`;
+}
+const ST_ICO = {
+  heart:["..KKK.KKK..",".KRRRKRRRK.","KRWWRRRRRRK","KRWRRRRRRRK","KRRRRRRRRRK",".KRRRRRRDK.","..KRRRRDK..","...KRRDK...","....KRK....",".....K....."],
+  shield:["KKKKKKKKK","KLLLBLLLK","KLWLBLLDK","KLWLBLLDK","KBBBBBBBK","KLLLBLLDK",".KLLBLDK.",".KLLBLDK.","..KLBDK..","...KKK..."],
+  flame:["....K....","...KOK...","...KOOK..","..KOYOK..",".KOOYOOK.",".KOYYYOK.","KOOYWYOOK","KOYYWYYOK",".KOYYYOK.","..KKKKK.."],
+  stone:["...KKKK..","..KGGGLK.",".KGLGGGDK","KGGGKGGDK","KGLGGKGDK","KGGGKGDDK","KGGGGGDDK",".KDDDDDK.","..KKKKK.."]};
+const ST_COL = {K:"#140c1c",R:"#e8384a",W:"#ffffff",D:"#9c1c30",L:"#c9d2de",B:"#3f6fd0",O:"#ff7a22",Y:"#ffcc3a",G:"#8a8f9c",X:"#fff3b0"};
+const _sti = {};
+function stIcon(k, s = 3){
+  const key = k + s; if(_sti[key]) return _sti[key];
+  const rows = ST_ICO[k], w = Math.max(...rows.map(r=>r.length)), h = rows.length; let r = "";
+  rows.forEach((row,y)=>{ let x = 0; while(x < row.length){ const ch = row[x]; if(ch === "."){ x++; continue; } let e = x; while(e < row.length && row[e] === ch) e++;
+    const col = k === "flame" && ch === "W" ? ST_COL.X : k === "stone" && ch === "L" ? "#b8bcc8" : k === "stone" && ch === "D" ? "#5a5e6a" : k === "shield" && ch === "D" ? "#7c8698" : ST_COL[ch];
+    r += `<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${col}"/>`; x = e; } });
+  return _sti[key] = `<svg class="pxi" width="${w*s}" height="${h*s}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+}
 function shieldVal(h){ h = h || state.hero; if(!h) return 0; return offs(h).filter(w=>w.shield).reduce((a,w)=>a + +((w.n.match(/em (\d)\)/)||[])[1] || 1), 0); }
 function hasShield(h){ return shieldVal(h) > 0; }
 function D(){ return state.dungeon; }
@@ -5002,9 +5044,7 @@ function viewSheet(){
       <span class="name">${esc(h.name)}</span>
     </div>
     <div class="counter">
-      <button class="mini" data-act="pv" data-d="-1" aria-label="Perder 1 PV">−</button>
       <div class="big"><span class="${lvc(h.pv,h.pvMax)}">${h.pv}</span><small> / ${h.pvMax} PV</small></div>
-      <button class="mini" data-act="pv" data-d="1" aria-label="Recuperar 1 PV">+</button>
     </div>
     <div class="hp" aria-hidden="true"><i style="width:${pct}%"></i></div>
     ${(h.arms||2) < armsMax(h) && handsFree(h) < 2 ? `<p class="note">Você perdeu um braço. ${handsFree(h) ? "Só dá para usar uma arma de uma mão." : "Sem a Lamparina, a única mão segura a tocha e você não consegue atacar com armas. Saia vivo da masmorra."}</p>` : ""}
@@ -5014,9 +5054,7 @@ function viewSheet(){
     <div class="torch-wrap">
       <canvas id="torches" width="90" height="70" data-anim="torches" aria-label="${h.torches} de 10 tochas"></canvas>
       <div class="counter" style="width:100%">
-        <button class="mini" data-act="torch" data-d="-1" aria-label="Gastar tocha">−</button>
         <div class="big"><span class="${lvc(h.torches,10)}">${h.torches}</span><small> / 10</small></div>
-        <button class="mini" data-act="torch" data-d="1" aria-label="Ganhar tocha">+</button>
       </div>
     </div>
     ${h.velas ? `<div class="velanote"><canvas width="5" height="8" data-candle></canvas><span>Vela dos Protetores acesa${h.velas>1?` (${h.velas})`:""}: ${velaTxt(h.velas).toLowerCase()}.</span></div>` : ""}
@@ -5025,9 +5063,7 @@ function viewSheet(){
     <div class="sheet">
       <h3>Moedas</h3>
       <div class="counter">
-        <button class="mini" data-act="coin" data-d="-1" aria-label="Gastar moeda">−</button>
         <div class="big">${h.coins}</div>
-        <button class="mini" data-act="coin" data-d="1" aria-label="Ganhar moeda">+</button>
       </div>
     </div>
     <div class="sheet">
@@ -5673,10 +5709,14 @@ async function runMonsterTurn(){
       }
     }
     if(c.ethereal && dmg > 0) dmg -= 1;
-    if(hasShield() && dmg > 0){ dmg = Math.max(0, dmg - shieldVal()); }
     if(has(u,"Veneno") && !poisonImmune()) poison += dmg; else total += dmg;
     monAtk[i] = performance.now() + 320;
     if(!exploded) cLog(`${u.name} ataca: ${dmg} de dano${has(u,"Veneno") ? " de veneno" : ""}.`);
+  }
+  if(hasShield() && total + poison > 0){
+    const sv = shieldVal(), sa = Math.min(sv, total), sb = Math.min(sv - sa, poison);
+    total -= sa; poison -= sb;
+    if(sa + sb) cLog(`${offs(h).filter(w=>w.shield).length > 1 ? "Seus escudos seguram" : "O escudo segura"} ${sa+sb} de dano do total.`);
   }
   if(h.shield > 0 && total + poison > 0){
     let a = Math.min(h.shield, total); total -= a; let b2 = Math.min(h.shield - a, poison); poison -= b2;
@@ -5988,7 +6028,7 @@ function viewCombat(){
   <div class="bar"><h2>Combate <span class="label">Turno ${N(c.round)}</span></h2></div>
   <canvas id="arena" class="arena" width="192" height="128" data-anim="arena" aria-label="Arena de combate"></canvas>
   <div class="etray" id="etray"></div>
-  <div class="strip"><span>PV<b class="${lvc(h.pv,h.pvMax)}">${h.pv}/${h.pvMax}</b></span><span>Fúria<b>${c.fury?"+"+c.fury:"-"}</b></span><span>Paralisia<b>${c.heroPar||"-"}</b></span></div>
+  <div class="strip istrip"><div class="pvgrp"><span class="st" title="PV" aria-label="PV">${stIcon("heart")}<span class="sv"><b class="${lvc(h.pv,h.pvMax)}">${h.pv}/${h.pvMax}</b></span></span>${shieldStrip(h,true)}</div><span class="st ${c.fury?"on":"off"}" title="Fúria" aria-label="Fúria">${stIcon("flame")}<span class="sv"><b>${c.fury?"+"+c.fury:"-"}</b></span></span><span class="st ${c.heroPar?"":"off"}" title="Paralisia" aria-label="Paralisia">${stIcon("stone")}<span class="sv"><b>${c.heroPar||"-"}</b></span></span></div>
   ${co && COOP.partner() ? (()=>{ const pl = COOP.partner(), x = COOP.other(), st = !COOPC.inFight(x) ? (COOPC.cp(x).dead ? "caiu" : "fora do combate") : c.phase === "hero" ? (COOPC.cp(x).done === c.round ? "terminou o turno" : "no turno dele") : c.phase === "alloc" ? (COOPC.cp(x).applied === c.round ? "recebeu o dano" : "dividindo o dano") : ""; return `<p class="small" style="margin:0">${esc(pl.name)}: <b class="${lvc(pl.lite.pv, pl.lite.pvMax)}">${pl.lite.pv}/${pl.lite.pvMax} PV</b> · ${st}</p>`; })() : ""}
   <div class="hp" aria-hidden="true"><i style="width:${pct}%"></i></div>
   ${allyStripHTML()}
@@ -9556,9 +9596,6 @@ const actions = {
     if(state.world){ worldPlaceNew(state.hero); go("sheet"); return; }
     go(state.dungeon && !state.dungeon.complete ? "dungeon" : "sheet");
   },
-  pv(b){ const h = state.hero; h.pv = Math.max(0, Math.min(h.pvMax, h.pv + +b.dataset.d)); persist(); render(); },
-  torch(b){ const h = state.hero; h.torches = Math.max(0, Math.min(10, h.torches + +b.dataset.d)); persist(); render(); },
-  coin(b){ const h = state.hero; h.coins = Math.max(0, h.coins + +b.dataset.d); persist(); render(); },
   cast(b){
     const h = state.hero, n = b.dataset.spell, s = h.spells[n];
     if(!s || s.left<=0) return;
