@@ -197,7 +197,11 @@ textarea{font-size:16px;font-family:ui-monospace,monospace;min-height:110px;resi
 .strip span{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
 .strip b{font-family:var(--num);font-size:14px;font-weight:400;letter-spacing:0}
 .strip .pvgrp{display:flex;gap:26px}
-.istrip{align-items:flex-start}
+.istrip{align-items:flex-start;flex-wrap:wrap;row-gap:8px}
+.istrip .pvgrp{flex-wrap:wrap;row-gap:8px;min-width:0}
+.istrip .fpgrp{display:flex;gap:8px;justify-content:space-between;flex:1 1 auto;min-width:0}
+.istrip .fpgrp .st:first-child{margin-left:auto}
+.istrip .fpgrp .st+.st{margin-left:auto}
 .istrip .st{flex-direction:row;align-items:flex-start;gap:9px}
 .istrip .sv{display:flex;flex-direction:column;gap:4px}
 .istrip b{font-size:16px;line-height:27px}
@@ -1310,7 +1314,7 @@ let state = null;
 let busy = false;
 let toastMsg = "";
 let rollLog = [];
-const APP_VER = "v37";   /* o build_site.py atualiza este número */
+const APP_VER = "v38";   /* o build_site.py atualiza este número */
 let mapVersion = 1, mapHero = null;
 
 function freshState(){ return {v:1, screen:"title", hero:null, draft:null, cemetery:[], dungeon:null, ui:{}, settings:defaultSettings()}; }
@@ -6028,7 +6032,7 @@ function viewCombat(){
   <div class="bar"><h2>Combate <span class="label">Turno ${N(c.round)}</span></h2></div>
   <canvas id="arena" class="arena" width="192" height="128" data-anim="arena" aria-label="Arena de combate"></canvas>
   <div class="etray" id="etray"></div>
-  <div class="strip istrip"><div class="pvgrp"><span class="st" title="PV" aria-label="PV">${stIcon("heart")}<span class="sv"><b class="${lvc(h.pv,h.pvMax)}">${h.pv}/${h.pvMax}</b></span></span>${shieldStrip(h,true)}</div><span class="st ${c.fury?"on":"off"}" title="Fúria" aria-label="Fúria">${stIcon("flame")}<span class="sv"><b>${c.fury?"+"+c.fury:"-"}</b></span></span><span class="st ${c.heroPar?"":"off"}" title="Paralisia" aria-label="Paralisia">${stIcon("stone")}<span class="sv"><b>${c.heroPar||"-"}</b></span></span></div>
+  <div class="strip istrip"><div class="pvgrp"><span class="st" title="PV" aria-label="PV">${stIcon("heart")}<span class="sv"><b class="${lvc(h.pv,h.pvMax)}">${h.pv}/${h.pvMax}</b></span></span>${shieldStrip(h,true)}</div><div class="fpgrp"><span class="st ${c.fury?"on":"off"}" title="Fúria" aria-label="Fúria">${stIcon("flame")}<span class="sv"><b>${c.fury?"+"+c.fury:"-"}</b></span></span><span class="st ${c.heroPar?"":"off"}" title="Paralisia" aria-label="Paralisia">${stIcon("stone")}<span class="sv"><b>${c.heroPar||"-"}</b></span></span></div></div>
   ${co && COOP.partner() ? (()=>{ const pl = COOP.partner(), x = COOP.other(), st = !COOPC.inFight(x) ? (COOPC.cp(x).dead ? "caiu" : "fora do combate") : c.phase === "hero" ? (COOPC.cp(x).done === c.round ? "terminou o turno" : "no turno dele") : c.phase === "alloc" ? (COOPC.cp(x).applied === c.round ? "recebeu o dano" : "dividindo o dano") : ""; return `<p class="small" style="margin:0">${esc(pl.name)}: <b class="${lvc(pl.lite.pv, pl.lite.pvMax)}">${pl.lite.pv}/${pl.lite.pvMax} PV</b> · ${st}</p>`; })() : ""}
   <div class="hp" aria-hidden="true"><i style="width:${pct}%"></i></div>
   ${allyStripHTML()}
@@ -9715,10 +9719,12 @@ const actions = {
     else if(sp) return;
     if(/^Poção da Fúria/.test(it.n)) return;
     if(/^Vela dos Protetores/.test(it.n)){ h.velas = (h.velas||0) + 1; msg = `Você acendeu a Vela dos Protetores. ${velaTxt(h.velas)}.`; }
-    if(/^Safira da Magia/.test(it.n)){ const s = SPELLS[d6()].n; h.spells[s] = h.spells[s] ? {max:h.spells[s].max+1, left:h.spells[s].left+1} : {max:1,left:1}; }
+    let learned = false;
+    if(/^Safira da Magia/.test(it.n)){ const s = SPELLS[d6()].n, had = !!h.spells[s]; h.spells[s] = had ? {max:h.spells[s].max+1, left:h.spells[s].left+1} : {max:1,left:1}; learned = true;
+      msg = had ? `Você usou a Safira da Magia: ganhou mais 1 uso da magia ${s} (agora ${h.spells[s].max}).` : `Você usou a Safira da Magia e aprendeu a magia ${s}.`; state.ui.armsMsg = msg; }
     { const ix = h.bag.indexOf(it); if(ix >= 0) h.bag.splice(ix,1); }
     if(extra){ msg = extra; state.ui.armsMsg = extra; }
-    if(state.dungeon && state.dungeon.inside) log(msg);
+    if((state.dungeon && state.dungeon.inside) || learned) log(msg);
     state.ui.bagSel = null; persist(); render();
   },
   rubyOn(b){
